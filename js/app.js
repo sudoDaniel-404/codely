@@ -3,7 +3,7 @@ const KEY = 'codely-v1';
 const MAX_HEARTS = 5;
 
 // ---------- ذخیره‌سازی ----------
-const fresh = () => ({ xp: 0, streak: 0, lastDay: '', done: [] });
+const fresh = () => ({ xp: 0, streak: 0, lastDay: '', done: [], course: 'js' });
 let state = fresh();
 try { state = { ...state, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
@@ -27,12 +27,16 @@ const streakNow = () => [dayKey(), dayKey(-1)].includes(state.lastDay) ? state.s
 
 // ---------- صفحه اصلی ----------
 function home() {
+  const course = COURSES[state.course] || COURSES.js;
+  const LESSONS = course.lessons;
   const next = LESSONS.findIndex(l => !state.done.includes(l.id));
   const shift = [0, 60, 90, 30, -50];
   app.innerHTML = `
     <header class="top"><span class="logo">Codely</span><span>🔥 ${fa(streakNow())}</span><span>⭐ ${fa(state.xp)}</span></header>
+    <div class="tabs">${Object.entries(COURSES).map(([id, c]) =>
+      `<button data-course="${id}" class="${c === course ? 'sel' : ''}">${c.name}</button>`).join('')}</div>
     <section class="hero">${img(next < 0 ? 'love' : 'hello')}
-      <div><b>${next < 0 ? 'آفرین! همه‌ی درس‌ها را تمام کردی.' : 'سلام! بیا JavaScript یاد بگیریم.'}</b></div></section>
+      <div><b>${next < 0 ? `آفرین! دوره‌ی ${course.name} را تمام کردی.` : `سلام! بیا ${course.name} یاد بگیریم.`}</b></div></section>
     <nav class="path">${LESSONS.map((l, i) => {
       const done = state.done.includes(l.id), open = i === next;
       return `<div class="node ${done ? 'done' : open ? 'open' : ''}" style="--x:${shift[i % shift.length]}px">
@@ -41,6 +45,9 @@ function home() {
     }).join('')}</nav>
     <button class="link">پاک کردن پیشرفت</button>`;
   app.querySelectorAll('.node button').forEach(b => b.onclick = () => intro(LESSONS[b.dataset.i]));
+  app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+    state.course = b.dataset.course; save(); home();
+  });
   app.querySelector('.link').onclick = () => {
     if (confirm('همه‌ی پیشرفت پاک شود؟')) { state = fresh(); save(); home(); }
   };
