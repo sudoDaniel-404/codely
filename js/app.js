@@ -36,7 +36,7 @@ function home() {
     <div class="tabs">${Object.entries(COURSES).map(([id, c]) =>
       `<button data-course="${id}" class="${c === course ? 'sel' : ''}">${c.name}</button>`).join('')}</div>
     <section class="hero">${img(next < 0 ? 'love' : 'hello')}
-      <div><b>${next < 0 ? `آفرین! دوره‌ی ${course.name} را تمام کردی.` : `سلام! بیا ${course.name} یاد بگیریم.`}</b></div></section>
+      <div><b>${next < 0 ? `آفرین! دوره‌ی <bdi>${course.name}</bdi> را تمام کردی.` : `سلام! بیا <bdi>${course.name}</bdi> یاد بگیریم.`}</b></div></section>
     <nav class="path">${LESSONS.map((l, i) => {
       const done = state.done.includes(l.id), open = i === next;
       return `<div class="node ${done ? 'done' : open ? 'open' : ''}" style="--x:${shift[i % shift.length]}px">

@@ -119,8 +119,47 @@ const LINUX_LESSONS = [
   ]},
 ];
 
+const CS_LESSONS = [
+  { id: 'cs-print', title: 'اولین کد', icon: '👋', intro: 'دستور Console.WriteLine متن را در خروجی چاپ می‌کند. آخر هر دستور ; می‌آید.', questions: [
+    choice('این کد چه چیزی چاپ می‌کند؟', 'Console.WriteLine("سلام");', ['سلام', 'WriteLine', '"سلام"'], 0, 'کوتیشن‌ها چاپ نمی‌شوند.'),
+    fill('کد را کامل کن.', 'Console.___("Codely");', ['WriteLine', 'print', 'log'], 0, 'در <bdi>C#</bdi> از Console.WriteLine استفاده می‌کنیم.'),
+    choice('کدام خط درست است؟', '', ['Console.WriteLine("Hi");', 'console.writeline("Hi");', 'Console.WriteLine("Hi")'], 0, 'بزرگی حروف و ; مهم است.'),
+    choice('خروجی چیست؟', 'Console.WriteLine(2 + 3);', ['5', '2 + 3', '23'], 0, 'عددها محاسبه می‌شوند.'),
+    order('خط‌ها را طوری بچین که ۱، ۲، ۳ چاپ شود.', ['Console.WriteLine(1);', 'Console.WriteLine(2);', 'Console.WriteLine(3);'], 'کد از بالا به پایین اجرا می‌شود.'),
+  ]},
+  { id: 'cs-vars', title: 'متغیرها', icon: '📦', intro: 'در <bdi>C#</bdi> هنگام ساخت متغیر، نوع آن را هم می‌نویسیم؛ مثلا int برای عدد صحیح.', questions: [
+    fill('یک متغیر عدد صحیح بساز.', '___ age = 12;', ['int', 'string', 'bool'], 0, 'int برای عدد صحیح است.'),
+    choice('خروجی چیست؟', 'int x = 4;\nx = 9;\nConsole.WriteLine(x);', ['9', '4', 'x'], 0, 'آخرین مقدار باقی می‌ماند.'),
+    fill('مقداری بساز که تغییر نکند.', '___ int Days = 7;', ['const', 'let', 'fixed'], 0, 'const یعنی ثابت.'),
+    order('اول متغیر را بساز، بعد تغییرش بده، بعد چاپ کن.', ['int score = 0;', 'score = 10;', 'Console.WriteLine(score);'], 'متغیر باید قبل از استفاده ساخته شود.'),
+    fill('نام را چاپ کن.', 'string name = "Ali";\nConsole.WriteLine(___);', ['name', '"name"', 'Ali'], 0, 'بدون کوتیشن، مقدار متغیر خوانده می‌شود.'),
+  ]},
+  { id: 'cs-types', title: 'نوع داده‌ها', icon: '🔤', intro: 'string برای متن، int برای عدد صحیح، double برای عدد اعشاری و bool برای درست یا غلط است.', questions: [
+    choice('نوع مناسب برای 3.14 چیست؟', '', ['double', 'int', 'bool'], 0, 'double عدد اعشاری را نگه می‌دارد.'),
+    fill('یک متغیر متنی بساز.', '___ city = "Tehran";', ['string', 'int', 'char'], 0, 'string برای متن است. char فقط یک حرف است.'),
+    choice('خروجی چیست؟', 'Console.WriteLine(7 / 2);', ['3', '3.5', '4'], 0, 'تقسیم دو int بخش اعشاری را دور می‌ریزد.'),
+    choice('خروجی چیست؟', 'Console.WriteLine("2" + "3");', ['23', '5', '2+3'], 0, 'متن‌ها به هم می‌چسبند.'),
+    fill('متن را به عدد تبدیل کن.', 'int n = int.___("7");', ['Parse', 'Read', 'ToString'], 0, 'int.Parse متن عددی را به عدد تبدیل می‌کند.'),
+  ]},
+  { id: 'cs-if', title: 'شرط‌ها', icon: '🚦', intro: 'با if فقط وقتی شرط درست باشد کد داخل { } اجرا می‌شود.', questions: [
+    fill('شرط را بنویس.', '___ (age >= 18)\n{\n    Console.WriteLine("adult");\n}', ['if', 'for', 'int'], 0, 'if یعنی «اگر».'),
+    choice('خروجی چیست؟', 'int n = 3;\nif (n > 5)\n{\n    Console.WriteLine("A");\n}\nelse\n{\n    Console.WriteLine("B");\n}', ['B', 'A', 'هیچ‌کدام'], 0, '۳ بزرگ‌تر از ۵ نیست.'),
+    choice('کدام برای مقایسه‌ی برابری است؟', '', ['==', '=', '=>'], 0, '= مقداردهی است و == مقایسه.'),
+    choice('عملگر && یعنی چه؟', '', ['«و»: هر دو شرط درست باشند', '«یا»: یکی کافی است', '«نه»: برعکس کردن'], 0, '«یا» را با || می‌نویسیم.'),
+    choice('خروجی چیست؟', 'Console.WriteLine(10 % 3 == 1);', ['True', 'False', '1'], 0, '<bdi>C#</bdi> مقدار منطقی را با حرف اول بزرگ چاپ می‌کند.'),
+  ]},
+  { id: 'cs-loops', title: 'حلقه‌ها', icon: '🔁', intro: 'حلقه یک کار را تکرار می‌کند: for با شمارنده و foreach روی اعضای یک مجموعه.', questions: [
+    fill('حلقه را بساز.', '___ (int i = 0; i < 3; i++)\n{\n    Console.WriteLine(i);\n}', ['for', 'if', 'loop'], 0, 'حلقه با for شروع می‌شود.'),
+    choice('چند بار چاپ می‌شود؟', 'for (int i = 0; i < 4; i++)\n{\n    Console.WriteLine("Hi");\n}', ['4', '3', '5'], 0, 'i برابر ۰ تا ۳ است.'),
+    fill('روی همه‌ی اعضای آرایه بچرخ.', 'int[] nums = { 1, 2, 3 };\n___ (int x in nums)\n{\n    Console.WriteLine(x);\n}', ['foreach', 'for', 'while'], 0, 'foreach هر عضو را یکی‌یکی می‌دهد.'),
+    fill('i را هر بار یکی زیاد کن.', 'for (int i = 0; i < 5; ___) { }', ['i++', 'i--', 'i+'], 0, '++ یعنی یکی اضافه کن.'),
+    order('جمع ۱ تا ۳ را حساب کن.', ['int sum = 0;', 'for (int i = 1; i <= 3; i++)', '    sum += i;', 'Console.WriteLine(sum);'], 'حلقه‌ی تک‌خطی بدون { } هم کار می‌کند.'),
+  ]},
+];
+
 const COURSES = {
   js: { name: 'JavaScript', lessons: JS_LESSONS },
   py: { name: 'Python', lessons: PY_LESSONS },
+  cs: { name: 'C#', lessons: CS_LESSONS },
   linux: { name: 'Linux', lessons: LINUX_LESSONS },
 };

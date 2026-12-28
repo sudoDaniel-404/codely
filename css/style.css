@@ -49,3 +49,5 @@ pre{background:#2e2a45;color:#fff;border-radius:14px;padding:14px;text-align:lef
 .tabs button{flex:1;font-weight:900;direction:ltr}
 .tabs button.sel{background:#e4e9ff;border-color:var(--blue);color:var(--blue)}
 .hero{margin-top:12px}
+.tabs{gap:6px}
+.tabs button{padding:8px 4px;font-size:14px}
