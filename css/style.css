@@ -51,3 +51,24 @@ pre{background:#2e2a45;color:#fff;border-radius:14px;padding:14px;text-align:lef
 .hero{margin-top:12px}
 .tabs{gap:6px}
 .tabs button{padding:8px 4px;font-size:14px}
+
+/* پس‌زمینه: نسخه‌ی افقی برای دسکتاپ و عمودی برای موبایل */
+body{background:#f5f4fd}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../assets/bg.jpg) center/cover}
+@media (orientation:portrait){body::before{background-image:url(../assets/bg-portrait.jpg)}}
+.top{background:rgba(255,255,255,.9);margin:0 -16px;padding:12px 16px}
+.hero,.bubble,.stats div{background:rgba(255,255,255,.92)}
+.answer{background:rgba(255,255,255,.7)}
+.link{background:rgba(255,255,255,.85);align-self:center;margin-top:0}
+
+/* آیکون‌ها */
+.ico{width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle}
+.center img.big{width:96px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.tabs .ico{width:36px;height:36px}
+.node button{position:relative;padding:0}
+.node button .ico{width:44px;height:44px}
+.node button i{position:absolute;bottom:-4px;left:-4px;font-style:normal;font-size:18px}
+.node button:disabled .ico{filter:grayscale(1);opacity:.45}
+.node span{background:rgba(255,255,255,.85);border-radius:8px;padding:0 8px}
+.node button i{width:24px;height:24px;line-height:22px;font-size:14px;background:#fff;color:#2e2a45;border:2px solid #e6e3f0;border-radius:50%}

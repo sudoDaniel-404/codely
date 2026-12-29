@@ -12,6 +12,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 const fa = n => n.toLocaleString('fa-IR');
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const img = name => `<img src="assets/mascot/${name}.png" alt="">`;
+const icon = name => `<img class="ico" src="assets/icons/${name}.png" alt="">`;
 const shuffle = a => {
   const r = [...a];
   for (let i = r.length - 1; i > 0; i--) {
@@ -32,15 +33,15 @@ function home() {
   const next = LESSONS.findIndex(l => !state.done.includes(l.id));
   const shift = [0, 60, 90, 30, -50];
   app.innerHTML = `
-    <header class="top"><span class="logo">Codely</span><span>🔥 ${fa(streakNow())}</span><span>⭐ ${fa(state.xp)}</span></header>
+    <header class="top"><span class="logo">Codely</span><span>🔥 ${fa(streakNow())}</span><span>${icon('star')} ${fa(state.xp)}</span></header>
     <div class="tabs">${Object.entries(COURSES).map(([id, c]) =>
-      `<button data-course="${id}" class="${c === course ? 'sel' : ''}">${c.name}</button>`).join('')}</div>
+      `<button data-course="${id}" class="${c === course ? 'sel' : ''}">${icon(c.icon)}<span>${c.name}</span></button>`).join('')}</div>
     <section class="hero">${img(next < 0 ? 'love' : 'hello')}
       <div><b>${next < 0 ? `آفرین! دوره‌ی <bdi>${course.name}</bdi> را تمام کردی.` : `سلام! بیا <bdi>${course.name}</bdi> یاد بگیریم.`}</b></div></section>
     <nav class="path">${LESSONS.map((l, i) => {
       const done = state.done.includes(l.id), open = i === next;
       return `<div class="node ${done ? 'done' : open ? 'open' : ''}" style="--x:${shift[i % shift.length]}px">
-        <button data-i="${i}" ${done || open ? '' : 'disabled'} aria-label="${l.title}">${done ? '✓' : open ? l.icon : '🔒'}</button>
+        <button data-i="${i}" ${done || open ? '' : 'disabled'} aria-label="${l.title}">${icon(l.icon)}${done ? '<i>✓</i>' : open ? '' : '<i>🔒</i>'}</button>
         <span>${l.title}</span></div>`;
     }).join('')}</nav>
     <button class="link">پاک کردن پیشرفت</button>`;
@@ -141,7 +142,7 @@ function play(lesson) {
     if (state.lastDay !== dayKey()) { state.streak = streakNow() + 1; state.lastDay = dayKey(); }
     if (!state.done.includes(lesson.id)) state.done.push(lesson.id);
     save();
-    screen('laugh', `<h2>درس تمام شد! 🎉</h2><div class="stats"><div>⭐ ${fa(xp)}+</div><div>🔥 ${fa(state.streak)}</div></div>`, 'ادامه', home);
+    screen('laugh', `${icon('trophy').replace('ico', 'big')}<h2>درس تمام شد! 🎉</h2><div class="stats"><div>${icon('star')} ${fa(xp)}+</div><div>🔥 ${fa(state.streak)}</div></div>`, 'ادامه', home);
   }
 }
 
