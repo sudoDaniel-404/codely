@@ -1,0 +1,76 @@
+COURSES.java = { name: 'Java', icon: 'java', units: [
+{ title: 'مبانی', lessons: [
+  { id: 'java-print', title: 'اولین کد', icon: 'rocket', intro: 'دستور System.out.println متن را در خروجی چاپ می‌کند. آخر هر دستور ; می‌آید.', questions: [
+    choice('این کد چه چیزی چاپ می‌کند؟', 'System.out.println("سلام");', ['سلام', 'println', '"سلام"'], 0, 'کوتیشن‌ها چاپ نمی‌شوند.'),
+    fill('کد را کامل کن.', 'System.out.___("Codely");', ['println', 'write', 'log'], 0, 'println متن را چاپ می‌کند و به خط بعد می‌رود.'),
+    choice('کدام خط درست است؟', '', ['System.out.println("Hi");', 'system.out.println("Hi");', 'System.out.println("Hi")'], 0, 'بزرگی حروف و ; مهم است.'),
+    choice('خروجی چیست؟', 'System.out.println(2 + 3);', ['5', '2 + 3', '23'], 0, 'عددها محاسبه می‌شوند.'),
+    order('خط‌ها را طوری بچین که 1 و 2 و 3 چاپ شود.', ['System.out.println(1);', 'System.out.println(2);', 'System.out.println(3);'], 'کد از بالا به پایین اجرا می‌شود.'),
+  ]},
+  { id: 'java-vars', title: 'متغیرها', icon: 'database', intro: 'در Java هنگام ساخت متغیر، نوع آن را هم می‌نویسیم؛ مثلا int برای عدد صحیح.', questions: [
+    fill('یک متغیر عدد صحیح بساز.', '___ age = 12;', ['int', 'String', 'boolean'], 0, 'int برای عدد صحیح است.'),
+    choice('خروجی چیست؟', 'int x = 4;\nx = 9;\nSystem.out.println(x);', ['9', '4', 'x'], 0, 'آخرین مقدار باقی می‌ماند.'),
+    fill('مقداری بساز که تغییر نکند.', '___ int DAYS = 7;', ['final', 'const', 'fixed'], 0, 'در Java ثابت‌ها با final ساخته می‌شوند.'),
+    order('متغیر بساز، تغییرش بده و چاپ کن.', ['int score = 0;', 'score = 10;', 'System.out.println(score);'], 'متغیر باید قبل از استفاده ساخته شود.'),
+    fill('نام را چاپ کن.', 'String name = "Ali";\nSystem.out.println(___);', ['name', '"name"', 'Ali'], 0, 'بدون کوتیشن، مقدار متغیر خوانده می‌شود.'),
+  ]},
+  { id: 'java-types', title: 'نوع داده‌ها', icon: 'codewindow', intro: 'String برای متن، int برای عدد صحیح، double برای اعشاری و boolean برای درست یا غلط است.', questions: [
+    choice('نوع مناسب برای 3.14 چیست؟', '', ['double', 'int', 'boolean'], 0, 'double عدد اعشاری را نگه می‌دارد.'),
+    fill('یک متغیر متنی بساز.', '___ city = "Tehran";', ['String', 'int', 'char'], 0, 'String با حرف بزرگ شروع می‌شود.'),
+    choice('خروجی چیست؟', 'System.out.println(7 / 2);', ['3', '3.5', '4'], 0, 'تقسیم دو int بخش اعشاری را دور می‌ریزد.'),
+    choice('خروجی چیست؟', 'System.out.println("2" + "3");', ['23', '5', '2+3'], 0, 'متن‌ها به هم می‌چسبند.'),
+    fill('متن را به عدد تبدیل کن.', 'int n = Integer.___("7");', ['parseInt', 'read', 'toString'], 0, 'Integer.parseInt متن عددی را تبدیل می‌کند.'),
+  ]},
+  { id: 'java-if', title: 'شرط‌ها', icon: 'puzzle', intro: 'با if فقط وقتی شرط درست باشد کد داخل آکولاد اجرا می‌شود.', questions: [
+    fill('شرط را بنویس.', '___ (age >= 18) {\n    System.out.println("adult");\n}', ['if', 'for', 'int'], 0, 'if یعنی «اگر».'),
+    choice('خروجی چیست؟', 'int n = 3;\nif (n > 5) {\n    System.out.println("A");\n} else {\n    System.out.println("B");\n}', ['B', 'A', 'هیچ‌کدام'], 0, '3 بزرگ‌تر از 5 نیست.'),
+    choice('کدام برای مقایسه‌ی دو عدد است؟', '', ['==', '=', '=>'], 0, '= مقداردهی است و == مقایسه.'),
+    choice('برای مقایسه‌ی محتوای دو String کدام درست است؟', '', ['a.equals(b)', 'a == b', 'a = b'], 0, '== برای String خودِ شیء را مقایسه می‌کند، نه محتوا را.'),
+    choice('خروجی چیست؟', 'System.out.println(10 % 3 == 1);', ['true', 'false', '1'], 0, '% باقی‌مانده‌ی تقسیم است.'),
+  ]},
+  { id: 'java-loops', title: 'حلقه‌ها', icon: 'gear', intro: 'حلقه یک کار را تکرار می‌کند: for با شمارنده، یا for-each روی اعضای آرایه.', questions: [
+    fill('حلقه را بساز.', '___ (int i = 0; i < 3; i++) {\n    System.out.println(i);\n}', ['for', 'if', 'loop'], 0, 'حلقه با for شروع می‌شود.'),
+    choice('چند بار چاپ می‌شود؟', 'for (int i = 0; i < 4; i++) {\n    System.out.println("Hi");\n}', ['4', '3', '5'], 0, 'i برابر 0 تا 3 است.'),
+    fill('روی اعضای آرایه بچرخ.', 'int[] nums = { 1, 2, 3 };\nfor (int x ___ nums) {\n    System.out.println(x);\n}', [':', 'in', 'of'], 0, 'در Java از دونقطه استفاده می‌شود.'),
+    fill('i را هر بار یکی زیاد کن.', 'for (int i = 0; i < 5; ___) { }', ['i++', 'i--', 'i+'], 0, '++ یعنی یکی اضافه کن.'),
+    order('جمع 1 تا 3 را حساب و چاپ کن.', ['int sum = 0;', 'for (int i = 1; i <= 3; i++) {', '    sum += i;', '}', 'System.out.println(sum);'], 'متغیر جمع بیرون از حلقه ساخته می‌شود.'),
+  ]},
+]},
+{ title: 'گام بعدی', lessons: [
+  { id: 'java-arrays', title: 'آرایه‌ها', icon: 'books', intro: 'آرایه چند مقدار هم‌نوع را نگه می‌دارد و اندازه‌اش ثابت است. اندیس از 0 شروع می‌شود.', questions: [
+    choice('خروجی چیست؟', 'int[] a = { 5, 8, 2 };\nSystem.out.println(a[0]);', ['5', '8', '2'], 0, 'اولین خانه اندیس 0 دارد.'),
+    fill('تعداد اعضا را چاپ کن.', 'int[] a = { 5, 8, 2 };\nSystem.out.println(a.___);', ['length', 'length()', 'size'], 0, 'برای آرایه length پرانتز ندارد.'),
+    choice('اندیس آخرین عضو در آرایه‌ی 5 تایی چیست؟', '', ['4', '5', '1'], 0, 'شمارش از 0 است.'),
+    fill('یک آرایه‌ی عددی بساز.', 'int___ nums = { 1, 2 };', ['[]', '()', '{}'], 0, 'علامت [] یعنی آرایه.'),
+    order('آرایه بساز، تغییرش بده و چاپ کن.', ['int[] a = { 1, 2 };', 'a[0] = 10;', 'System.out.println(a[0]);'], 'اول ساخت، بعد تغییر.'),
+  ]},
+  { id: 'java-methods', title: 'متدها', icon: 'controller', intro: 'متد یک تکه کد اسم‌دار است. نوع خروجی قبل از اسمش می‌آید و void یعنی خروجی ندارد.', questions: [
+    fill('نوع خروجی را مشخص کن.', 'static ___ add(int a, int b) {\n    return a + b;\n}', ['int', 'void', 'String'], 0, 'جمع دو int یک int است.'),
+    choice('خروجی چیست؟', 'static int twice(int n) {\n    return n * 2;\n}\nSystem.out.println(twice(4));', ['8', '4', '6'], 0, '4 در 2 ضرب می‌شود.'),
+    choice('void یعنی چه؟', '', ['متد چیزی برنمی‌گرداند', 'متد ورودی ندارد', 'متد اجرا نمی‌شود'], 0, 'void به نوع خروجی مربوط است.'),
+    fill('نتیجه را برگردان.', 'static int one() {\n    ___ 1;\n}', ['return', 'print', 'give'], 0, 'return مقدار را به بیرون متد می‌دهد.'),
+    order('یک متد جمع بساز.', ['static int add(int a, int b) {', '    int sum = a + b;', '    return sum;', '}'], 'اول امضای متد، بعد بدنه.'),
+  ]},
+  { id: 'java-str', title: 'کار با متن', icon: 'search', intro: 'کلاس String متدهای آماده‌ی زیادی دارد.', questions: [
+    choice('خروجی چیست؟', 'System.out.println("Java".length());', ['4', '5', 'Java'], 0, 'برای String متد length() پرانتز دارد.'),
+    fill('متن را با حروف بزرگ چاپ کن.', 'System.out.println("java".___());', ['toUpperCase', 'upper', 'ToUpper'], 0, 'toUpperCase حروف را بزرگ می‌کند.'),
+    choice('خروجی چیست؟', 'System.out.println("Codely".charAt(0));', ['C', 'o', 'Codely'], 0, 'charAt حرفِ یک اندیس را می‌دهد.'),
+    choice('خروجی چیست؟', 'System.out.println("Java".substring(0, 2));', ['Ja', 'Jav', 'av'], 0, 'از اندیس 0 تا قبل از 2.'),
+    choice('خروجی چیست؟', 'System.out.println(1 + 2 + "3");', ['33', '123', '6'], 0, 'از چپ: اول 1 و 2 جمع می‌شوند، بعد متن می‌چسبد.'),
+  ]},
+  { id: 'java-list', title: 'ArrayList', icon: 'checklist', intro: 'ArrayList فهرستی است که می‌تواند بزرگ و کوچک شود.', questions: [
+    fill('یک نام به لیست اضافه کن.', 'ArrayList<String> list = new ArrayList<>();\nlist.___("Ali");', ['add', 'push', 'append'], 0, 'متد add عضو اضافه می‌کند.'),
+    choice('خروجی چیست؟', 'ArrayList<Integer> a = new ArrayList<>();\na.add(1);\na.add(2);\nSystem.out.println(a.size());', ['2', '1', '3'], 0, 'size تعداد اعضا است.'),
+    fill('اولین عضو را چاپ کن.', 'ArrayList<Integer> a = new ArrayList<>();\na.add(7);\nSystem.out.println(a.___(0));', ['get', 'at', 'item'], 0, 'get عضوِ یک اندیس را می‌دهد.'),
+    choice('اندازه‌ی کدام بعد از ساخت ثابت است؟', '', ['آرایه', 'ArrayList', 'هر دو'], 0, 'ArrayList رشد می‌کند.'),
+    order('لیست بساز، پر کن و چاپ کن.', ['ArrayList<Integer> nums = new ArrayList<>();', 'nums.add(5);', 'System.out.println(nums.get(0));'], 'اول ساخت، بعد افزودن.'),
+  ]},
+  { id: 'java-class', title: 'کلاس‌ها', icon: 'cap', intro: 'کلاس نقشه‌ی ساخت شیء است. با new از روی آن شیء می‌سازیم.', questions: [
+    fill('یک کلاس تعریف کن.', '___ Dog {\n    String name;\n}', ['class', 'struct', 'object'], 0, 'کلاس با class تعریف می‌شود.'),
+    fill('یک شیء بساز.', 'class Dog { }\nDog d = ___ Dog();', ['new', 'make', 'create'], 0, 'new شیء جدید می‌سازد.'),
+    choice('خروجی چیست؟', 'class Dog {\n    String name = "Rex";\n}\nDog d = new Dog();\nSystem.out.println(d.name);', ['Rex', 'Dog', 'name'], 0, 'با نقطه به ویژگی شیء می‌رسیم.'),
+    choice('شیء (object) چیست؟', '', ['نمونه‌ای ساخته‌شده از یک کلاس', 'اسم دیگر متغیر عددی', 'یک نوع حلقه'], 0, 'از یک کلاس می‌شود شیءهای زیادی ساخت.'),
+    order('سگ بساز، اسم بده و چاپ کن.', ['Dog d = new Dog();', 'd.name = "Max";', 'System.out.println(d.name);'], 'اول ساخت شیء، بعد مقداردهی.'),
+  ]},
+]},
+]};

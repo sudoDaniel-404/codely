@@ -1,0 +1,76 @@
+COURSES.cs = { name: 'C#', icon: 'csharp', units: [
+{ title: 'مبانی', lessons: [
+  { id: 'cs-print', title: 'اولین کد', icon: 'rocket', intro: 'دستور Console.WriteLine متن را در خروجی چاپ می‌کند. آخر هر دستور ; می‌آید.', questions: [
+    choice('این کد چه چیزی چاپ می‌کند؟', 'Console.WriteLine("سلام");', ['سلام', 'WriteLine', '"سلام"'], 0, 'کوتیشن‌ها چاپ نمی‌شوند.'),
+    fill('کد را کامل کن.', 'Console.___("Codely");', ['WriteLine', 'print', 'log'], 0, 'در C# از Console.WriteLine استفاده می‌کنیم.'),
+    choice('کدام خط درست است؟', '', ['Console.WriteLine("Hi");', 'console.writeline("Hi");', 'Console.WriteLine("Hi")'], 0, 'بزرگی حروف و ; مهم است.'),
+    choice('خروجی چیست؟', 'Console.WriteLine(2 + 3);', ['5', '2 + 3', '23'], 0, 'عددها محاسبه می‌شوند.'),
+    order('خط‌ها را طوری بچین که ۱، ۲، ۳ چاپ شود.', ['Console.WriteLine(1);', 'Console.WriteLine(2);', 'Console.WriteLine(3);'], 'کد از بالا به پایین اجرا می‌شود.'),
+  ]},
+  { id: 'cs-vars', title: 'متغیرها', icon: 'database', intro: 'در C# هنگام ساخت متغیر، نوع آن را هم می‌نویسیم؛ مثلا int برای عدد صحیح.', questions: [
+    fill('یک متغیر عدد صحیح بساز.', '___ age = 12;', ['int', 'string', 'bool'], 0, 'int برای عدد صحیح است.'),
+    choice('خروجی چیست؟', 'int x = 4;\nx = 9;\nConsole.WriteLine(x);', ['9', '4', 'x'], 0, 'آخرین مقدار باقی می‌ماند.'),
+    fill('مقداری بساز که تغییر نکند.', '___ int Days = 7;', ['const', 'let', 'fixed'], 0, 'const یعنی ثابت.'),
+    order('اول متغیر را بساز، بعد تغییرش بده، بعد چاپ کن.', ['int score = 0;', 'score = 10;', 'Console.WriteLine(score);'], 'متغیر باید قبل از استفاده ساخته شود.'),
+    fill('نام را چاپ کن.', 'string name = "Ali";\nConsole.WriteLine(___);', ['name', '"name"', 'Ali'], 0, 'بدون کوتیشن، مقدار متغیر خوانده می‌شود.'),
+  ]},
+  { id: 'cs-types', title: 'نوع داده‌ها', icon: 'codewindow', intro: 'string برای متن، int برای عدد صحیح، double برای عدد اعشاری و bool برای درست یا غلط است.', questions: [
+    choice('نوع مناسب برای 3.14 چیست؟', '', ['double', 'int', 'bool'], 0, 'double عدد اعشاری را نگه می‌دارد.'),
+    fill('یک متغیر متنی بساز.', '___ city = "Tehran";', ['string', 'int', 'char'], 0, 'string برای متن است. char فقط یک حرف است.'),
+    choice('خروجی چیست؟', 'Console.WriteLine(7 / 2);', ['3', '3.5', '4'], 0, 'تقسیم دو int بخش اعشاری را دور می‌ریزد.'),
+    choice('خروجی چیست؟', 'Console.WriteLine("2" + "3");', ['23', '5', '2+3'], 0, 'متن‌ها به هم می‌چسبند.'),
+    fill('متن را به عدد تبدیل کن.', 'int n = int.___("7");', ['Parse', 'Read', 'ToString'], 0, 'int.Parse متن عددی را به عدد تبدیل می‌کند.'),
+  ]},
+  { id: 'cs-if', title: 'شرط‌ها', icon: 'puzzle', intro: 'با if فقط وقتی شرط درست باشد کد داخل { } اجرا می‌شود.', questions: [
+    fill('شرط را بنویس.', '___ (age >= 18)\n{\n    Console.WriteLine("adult");\n}', ['if', 'for', 'int'], 0, 'if یعنی «اگر».'),
+    choice('خروجی چیست؟', 'int n = 3;\nif (n > 5)\n{\n    Console.WriteLine("A");\n}\nelse\n{\n    Console.WriteLine("B");\n}', ['B', 'A', 'هیچ‌کدام'], 0, '۳ بزرگ‌تر از ۵ نیست.'),
+    choice('کدام برای مقایسه‌ی برابری است؟', '', ['==', '=', '=>'], 0, '= مقداردهی است و == مقایسه.'),
+    choice('عملگر && یعنی چه؟', '', ['«و»: هر دو شرط درست باشند', '«یا»: یکی کافی است', '«نه»: برعکس کردن'], 0, '«یا» را با || می‌نویسیم.'),
+    choice('خروجی چیست؟', 'Console.WriteLine(10 % 3 == 1);', ['True', 'False', '1'], 0, 'C# مقدار منطقی را با حرف اول بزرگ چاپ می‌کند.'),
+  ]},
+  { id: 'cs-loops', title: 'حلقه‌ها', icon: 'gear', intro: 'حلقه یک کار را تکرار می‌کند: for با شمارنده و foreach روی اعضای یک مجموعه.', questions: [
+    fill('حلقه را بساز.', '___ (int i = 0; i < 3; i++)\n{\n    Console.WriteLine(i);\n}', ['for', 'if', 'loop'], 0, 'حلقه با for شروع می‌شود.'),
+    choice('چند بار چاپ می‌شود؟', 'for (int i = 0; i < 4; i++)\n{\n    Console.WriteLine("Hi");\n}', ['4', '3', '5'], 0, 'i برابر ۰ تا ۳ است.'),
+    fill('روی همه‌ی اعضای آرایه بچرخ.', 'int[] nums = { 1, 2, 3 };\n___ (int x in nums)\n{\n    Console.WriteLine(x);\n}', ['foreach', 'for', 'while'], 0, 'foreach هر عضو را یکی‌یکی می‌دهد.'),
+    fill('i را هر بار یکی زیاد کن.', 'for (int i = 0; i < 5; ___) { }', ['i++', 'i--', 'i+'], 0, '++ یعنی یکی اضافه کن.'),
+    order('جمع ۱ تا ۳ را حساب کن.', ['int sum = 0;', 'for (int i = 1; i <= 3; i++)', '    sum += i;', 'Console.WriteLine(sum);'], 'حلقه‌ی تک‌خطی بدون { } هم کار می‌کند.'),
+  ]},
+]},
+{ title: 'گام بعدی', lessons: [
+  { id: 'cs-arrays', title: 'آرایه‌ها', icon: 'books', intro: 'آرایه چند مقدار هم‌نوع را نگه می‌دارد و اندازه‌اش ثابت است. اندیس از 0 شروع می‌شود.', questions: [
+    choice('خروجی چیست؟', 'int[] a = { 5, 8, 2 };\nConsole.WriteLine(a[0]);', ['5', '8', '2'], 0, 'اولین خانه اندیس 0 دارد.'),
+    fill('تعداد اعضا را چاپ کن.', 'int[] a = { 5, 8, 2 };\nConsole.WriteLine(a.___);', ['Length', 'length', 'size'], 0, 'در C# طول آرایه Length است.'),
+    choice('اندیس آخرین عضو در آرایه‌ی 5 تایی چیست؟', '', ['4', '5', '1'], 0, 'شمارش از 0 است.'),
+    fill('یک آرایه‌ی عددی بساز.', 'int___ nums = { 1, 2 };', ['[]', '()', '{}'], 0, 'علامت [] یعنی آرایه.'),
+    order('آرایه بساز، تغییرش بده و چاپ کن.', ['int[] a = { 1, 2 };', 'a[0] = 10;', 'Console.WriteLine(a[0]);'], 'اول ساخت، بعد تغییر.'),
+  ]},
+  { id: 'cs-methods', title: 'متدها', icon: 'gear', intro: 'متد یک تکه کد اسم‌دار است. نوع خروجی را قبل از اسمش می‌نویسیم و void یعنی خروجی ندارد.', questions: [
+    fill('نوع خروجی را مشخص کن.', 'static ___ Add(int a, int b)\n{\n    return a + b;\n}', ['int', 'void', 'string'], 0, 'جمع دو int یک int است.'),
+    choice('خروجی چیست؟', 'static int Twice(int n)\n{\n    return n * 2;\n}\nConsole.WriteLine(Twice(4));', ['8', '4', '6'], 0, '4 در 2 ضرب می‌شود.'),
+    choice('void یعنی چه؟', '', ['متد چیزی برنمی‌گرداند', 'متد ورودی ندارد', 'متد اجرا نمی‌شود'], 0, 'void به نوع خروجی مربوط است.'),
+    fill('نتیجه را برگردان.', 'static int One()\n{\n    ___ 1;\n}', ['return', 'print', 'give'], 0, 'return مقدار را به بیرون متد می‌دهد.'),
+    order('یک متد جمع بساز.', ['static int Add(int a, int b)', '{', '    int sum = a + b;', '    return sum;', '}'], 'اول امضای متد، بعد بدنه داخل آکولاد.'),
+  ]},
+  { id: 'cs-list', title: 'لیست‌ها', icon: 'checklist', intro: 'List مثل آرایه است ولی می‌تواند بزرگ و کوچک شود.', questions: [
+    fill('یک نام به لیست اضافه کن.', 'List<string> list = new List<string>();\nlist.___("Ali");', ['Add', 'push', 'append'], 0, 'متد Add عضو اضافه می‌کند.'),
+    choice('خروجی چیست؟', 'List<int> a = new List<int>();\na.Add(1);\na.Add(2);\nConsole.WriteLine(a.Count);', ['2', '1', '3'], 0, 'Count تعداد اعضای لیست است.'),
+    fill('اولین عضو را چاپ کن.', 'List<int> a = new List<int> { 7, 8 };\nConsole.WriteLine(a[___]);', ['0', '1', '-1'], 0, 'اولین عضو اندیس 0 دارد.'),
+    fill('نوع عضوهای لیست را بنویس.', 'List<___> nums = new List<int>();', ['int', 'string', 'var'], 0, 'نوع دو طرف باید یکی باشد.'),
+    order('لیست بساز، پر کن و چاپ کن.', ['List<int> nums = new List<int>();', 'nums.Add(5);', 'Console.WriteLine(nums[0]);'], 'لیستِ خالی عضو ندارد تا Add کنی.'),
+  ]},
+  { id: 'cs-str', title: 'کار با متن', icon: 'search', intro: 'متن‌ها ابزارهای آماده دارند. با $ قبل از کوتیشن می‌شود متغیر را داخل { } گذاشت.', questions: [
+    choice('خروجی چیست؟', 'Console.WriteLine("Code".Length);', ['4', '5', 'Code'], 0, 'Length تعداد حروف است.'),
+    fill('متن را با حروف بزرگ چاپ کن.', 'Console.WriteLine("cs".___());', ['ToUpper', 'toUpperCase', 'upper'], 0, 'متدهای C# با حرف بزرگ شروع می‌شوند.'),
+    choice('خروجی چیست؟', 'string name = "Ali";\nConsole.WriteLine($"Hi {name}");', ['Hi Ali', 'Hi {name}', 'Hi name'], 0, 'به این درج رشته‌ای می‌گویند.'),
+    choice('خروجی چیست؟', 'Console.WriteLine("Codely".Substring(0, 2));', ['Co', 'Cod', 'od'], 0, 'از اندیس 0، دو حرف برمی‌دارد.'),
+    choice('خروجی چیست؟', 'Console.WriteLine("Codely".Contains("ode"));', ['True', 'False', 'ode'], 0, 'Contains وجود تکه متن را بررسی می‌کند.'),
+  ]},
+  { id: 'cs-class', title: 'کلاس‌ها', icon: 'cap', intro: 'کلاس نقشه‌ی ساخت شیء است. با new از روی آن شیء می‌سازیم.', questions: [
+    fill('یک کلاس تعریف کن.', '___ Dog\n{\n    public string Name;\n}', ['class', 'object', 'def'], 0, 'کلاس با class تعریف می‌شود.'),
+    fill('یک شیء بساز.', 'class Dog { }\nDog d = ___ Dog();', ['new', 'make', 'create'], 0, 'new شیء جدید می‌سازد.'),
+    choice('خروجی چیست؟', 'class Dog\n{\n    public string Name = "Rex";\n}\nDog d = new Dog();\nConsole.WriteLine(d.Name);', ['Rex', 'Dog', 'Name'], 0, 'با نقطه به ویژگی شیء می‌رسیم.'),
+    choice('public یعنی چه؟', '', ['از بیرون کلاس هم در دسترس است', 'فقط داخل کلاس دیده می‌شود', 'مقدارش تغییر نمی‌کند'], 0, 'برای محدود کردن از private استفاده می‌شود.'),
+    order('سگ بساز، اسم بده و چاپ کن.', ['Dog d = new Dog();', 'd.Name = "Max";', 'Console.WriteLine(d.Name);'], 'اول ساخت شیء، بعد مقداردهی.'),
+  ]},
+]},
+]};
