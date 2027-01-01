@@ -1,76 +1,76 @@
 COURSES.linux = { name: 'Linux', icon: 'linux', units: [
-{ title: 'مبانی', lessons: [
-  { id: 'lx-nav', title: 'گشت‌وگذار', icon: 'terminal', intro: 'در ترمینال با دستور می‌فهمی کجا هستی و بین پوشه‌ها جابه‌جا می‌شوی.', questions: [
-    choice('کدام دستور مسیر پوشه‌ی فعلی را نشان می‌دهد؟', '', ['pwd', 'cd', 'ls'], 0, 'pwd مخفف print working directory است.'),
-    fill('فایل‌های پوشه را لیست کن.', '$ ___', ['ls', 'list', 'show'], 0, 'ls محتوای پوشه را نشان می‌دهد.'),
-    fill('وارد پوشه‌ی projects شو.', '$ ___ projects', ['cd', 'ls', 'pwd'], 0, 'cd یعنی change directory.'),
-    choice('این دستور چه می‌کند؟', '$ cd ..', ['یک پوشه به عقب می‌رود', 'پوشه را پاک می‌کند', 'فایل‌ها را لیست می‌کند'], 0, 'دو نقطه یعنی پوشه‌ی بالاتر.'),
-    choice('کدام فایل‌های مخفی را هم نشان می‌دهد؟', '', ['ls -a', 'ls -h', 'cd -a'], 0, 'گزینه‌ی -a یعنی همه (all).'),
+{ title: 'Basics', lessons: [
+  { id: 'lx-nav', title: 'Getting around', icon: 'terminal', intro: 'In the terminal, commands show where you are and move you between folders.', questions: [
+    choice('Which command shows the path of the current folder?', '', ['pwd', 'cd', 'ls'], 0, 'pwd stands for print working directory.'),
+    fill('List the files in the folder.', '$ ___', ['ls', 'list', 'show'], 0, 'ls shows what is in a folder.'),
+    fill('Go into the projects folder.', '$ ___ projects', ['cd', 'ls', 'pwd'], 0, 'cd means change directory.'),
+    choice('What does this command do?', '$ cd ..', ['Goes up one folder', 'Deletes the folder', 'Lists the files'], 0, 'Two dots mean the parent folder.'),
+    choice('Which one also shows hidden files?', '', ['ls -a', 'ls -h', 'cd -a'], 0, 'The -a option means all.'),
   ]},
-  { id: 'lx-files', title: 'فایل و پوشه', icon: 'books', intro: 'با چند دستور ساده می‌شود فایل و پوشه ساخت، کپی، جابه‌جا و حذف کرد.', questions: [
-    fill('پوشه‌ای به اسم game بساز.', '$ ___ game', ['mkdir', 'touch', 'newdir'], 0, 'mkdir یعنی make directory.'),
-    fill('یک فایل خالی بساز.', '$ ___ notes.txt', ['touch', 'mkdir', 'cat'], 0, 'touch اگر فایل نباشد آن را خالی می‌سازد.'),
-    choice('این دستور چه می‌کند؟', '$ cp a.txt b.txt', ['از a یک کپی به اسم b می‌سازد', 'اسم a را b می‌کند', 'هر دو را پاک می‌کند'], 0, 'cp یعنی copy.'),
-    choice('برای تغییر نام فایل کدام را می‌زنیم؟', '', ['mv', 'cp', 'rm'], 0, 'mv هم جابه‌جا می‌کند و هم تغییر نام می‌دهد.'),
-    order('پوشه بساز، وارد شو و داخلش فایل بساز.', ['mkdir site', 'cd site', 'touch index.html'], 'اول پوشه باید وجود داشته باشد.'),
+  { id: 'lx-files', title: 'Files and folders', icon: 'books', intro: 'A few simple commands create, copy, move and delete files and folders.', questions: [
+    fill('Create a folder named game.', '$ ___ game', ['mkdir', 'touch', 'newdir'], 0, 'mkdir means make directory.'),
+    fill('Create an empty file.', '$ ___ notes.txt', ['touch', 'mkdir', 'cat'], 0, 'touch creates an empty file if it does not exist.'),
+    choice('What does this command do?', '$ cp a.txt b.txt', ['Makes a copy of a named b', 'Renames a to b', 'Deletes both'], 0, 'cp means copy.'),
+    choice('Which one renames a file?', '', ['mv', 'cp', 'rm'], 0, 'mv both moves and renames.'),
+    order('Create a folder, enter it and create a file inside.', ['mkdir site', 'cd site', 'touch index.html'], 'The folder must exist first.'),
   ]},
-  { id: 'lx-read', title: 'خواندن و جستجو', icon: 'bulb', intro: 'می‌توانی محتوای فایل را ببینی، در آن جستجو کنی و خروجی را در فایل بریزی.', questions: [
-    fill('محتوای فایل را نمایش بده.', '$ ___ notes.txt', ['cat', 'cd', 'touch'], 0, 'cat محتوای فایل را چاپ می‌کند.'),
-    fill('خط‌هایی که error دارند را پیدا کن.', '$ ___ "error" app.log', ['grep', 'find', 'search'], 0, 'grep داخل متن فایل جستجو می‌کند.'),
-    choice('این دستور چه می‌کند؟', '$ echo "hi" > a.txt', ['hi را در فایل می‌نویسد و قبلی را پاک می‌کند', 'hi را به آخر فایل اضافه می‌کند', 'فایل را می‌خواند'], 0, 'علامت > محتوای قبلی را بازنویسی می‌کند.'),
-    fill('بدون پاک کردن، یک خط به آخر فایل اضافه کن.', '$ echo "bye" ___ a.txt', ['>>', '>', '|'], 0, '>> به انتهای فایل اضافه می‌کند.'),
-    choice('علامت | چه کاری می‌کند؟', '$ ls | grep txt', ['خروجی اولی را به دومی می‌دهد', 'دو دستور را پاک می‌کند', 'خروجی را ذخیره می‌کند'], 0, 'به آن pipe می‌گویند.'),
+  { id: 'lx-read', title: 'Reading and searching', icon: 'bulb', intro: 'You can view a file, search inside it and send output into a file.', questions: [
+    fill('Show the contents of the file.', '$ ___ notes.txt', ['cat', 'cd', 'touch'], 0, 'cat prints the contents of a file.'),
+    fill('Find the lines that contain error.', '$ ___ "error" app.log', ['grep', 'find', 'search'], 0, 'grep searches the text of a file.'),
+    choice('What does this command do?', '$ echo "hi" > a.txt', ['Writes hi to the file, replacing what was there', 'Adds hi to the end of the file', 'Reads the file'], 0, '> overwrites the old contents.'),
+    fill('Add a line to the end of the file without erasing it.', '$ echo "bye" ___ a.txt', ['>>', '>', '|'], 0, '>> adds to the end of a file.'),
+    choice('What does | do?', '$ ls | grep txt', ['Passes the output of the first to the second', 'Deletes both commands', 'Saves the output'], 0, 'It is called a pipe.'),
   ]},
-  { id: 'lx-perm', title: 'دسترسی‌ها', icon: 'checklist', intro: 'هر فایل مجوز خواندن (r)، نوشتن (w) و اجرا (x) دارد. sudo دستور را با دسترسی مدیر اجرا می‌کند، پس با احتیاط.', questions: [
-    fill('به فایل اجازه‌ی اجرا بده.', '$ ___ +x run.sh', ['chmod', 'chown', 'sudo'], 0, 'chmod مجوزها را تغییر می‌دهد.'),
-    choice('در مجوز r-x چه کاری ممکن نیست؟', '', ['نوشتن', 'خواندن', 'اجرا'], 0, 'w در آن نیست.'),
-    choice('sudo چه می‌کند؟', '', ['دستور را با دسترسی مدیر اجرا می‌کند', 'فایل را حذف می‌کند', 'سیستم را خاموش می‌کند'], 0, 'قبل از زدن دستور با sudo آن را خوب بخوان.'),
-    choice('چرا باید با rm -r مراقب بود؟', '', ['پوشه و همه‌ی محتوایش را حذف می‌کند', 'فقط اسم را عوض می‌کند', 'فایل را کپی می‌کند'], 0, 'حذف با rm سطل بازیافت ندارد.'),
-    order('اسکریپت بساز، قابل اجرا کن و اجرایش کن.', ['echo "echo Hi" > run.sh', 'chmod +x run.sh', './run.sh'], './ یعنی فایلی که در همین پوشه است.'),
+  { id: 'lx-perm', title: 'Permissions', icon: 'checklist', intro: 'Every file has read (r), write (w) and execute (x) permissions. sudo runs a command as administrator, so be careful.', questions: [
+    fill('Make the file executable.', '$ ___ +x run.sh', ['chmod', 'chown', 'sudo'], 0, 'chmod changes permissions.'),
+    choice('What is not possible with r-x permission?', '', ['Writing', 'Reading', 'Executing'], 0, 'There is no w in it.'),
+    choice('What does sudo do?', '', ['Runs a command as administrator', 'Deletes a file', 'Shuts the system down'], 0, 'Read a command carefully before running it with sudo.'),
+    choice('Why should you be careful with rm -r?', '', ['It deletes a folder and everything in it', 'It only renames', 'It copies the file'], 0, 'Deleting with rm has no recycle bin.'),
+    order('Create a script, make it executable and run it.', ['echo "echo Hi" > run.sh', 'chmod +x run.sh', './run.sh'], './ means a file in this folder.'),
   ]},
-  { id: 'lx-proc', title: 'برنامه‌ها', icon: 'gear', intro: 'هر برنامه‌ی در حال اجرا یک پردازش (process) با شماره‌ی PID است.', questions: [
-    fill('پردازش‌ها را ببین.', '$ ___ aux', ['ps', 'ls', 'pwd'], 0, 'ps aux همه‌ی پردازش‌ها را نشان می‌دهد.'),
-    fill('پردازش شماره‌ی 1234 را متوقف کن.', '$ ___ 1234', ['kill', 'rm', 'exit'], 0, 'kill به پردازش سیگنال توقف می‌فرستد.'),
-    choice('کدام کلید برنامه‌ی در حال اجرا در ترمینال را قطع می‌کند؟', '', ['Ctrl+C', 'Ctrl+V', 'Ctrl+S'], 0, 'Ctrl+C سیگنال توقف می‌فرستد.'),
-    choice('این دستور چه می‌کند؟', '$ man ls', ['راهنمای دستور ls را نشان می‌دهد', 'ls را حذف می‌کند', 'پوشه‌ی man را لیست می‌کند'], 0, 'man مخفف manual است.'),
-    choice('کدام برنامه‌ها را زنده نشان می‌دهد؟', '', ['top', 'cat', 'echo'], 0, 'با کلید q از top خارج می‌شوی.'),
+  { id: 'lx-proc', title: 'Processes', icon: 'gear', intro: 'Every running program is a process with a number called its PID.', questions: [
+    fill('See the processes.', '$ ___ aux', ['ps', 'ls', 'pwd'], 0, 'ps aux shows all processes.'),
+    fill('Stop process number 1234.', '$ ___ 1234', ['kill', 'rm', 'exit'], 0, 'kill sends a stop signal to a process.'),
+    choice('Which key stops the program running in the terminal?', '', ['Ctrl+C', 'Ctrl+V', 'Ctrl+S'], 0, 'Ctrl+C sends a stop signal.'),
+    choice('What does this command do?', '$ man ls', ['Shows the manual for ls', 'Deletes ls', 'Lists the man folder'], 0, 'man is short for manual.'),
+    choice('Which one shows running programs live?', '', ['top', 'cat', 'echo'], 0, 'Press q to leave top.'),
   ]},
 ]},
-{ title: 'گام بعدی', lessons: [
-  { id: 'lx-text', title: 'کار با متن', icon: 'checklist', intro: 'با head و tail ابتدا و انتهای فایل را می‌بینی و با sort و wc آن را مرتب و شمارش می‌کنی.', questions: [
-    fill('خط‌های اول فایل را ببین.', '$ ___ app.log', ['head', 'tail', 'top'], 0, 'head ده خط اول را نشان می‌دهد.'),
-    fill('خط‌های آخر فایل را ببین.', '$ ___ app.log', ['tail', 'head', 'end'], 0, 'tail ده خط آخر را نشان می‌دهد.'),
-    choice('این دستور چه می‌کند؟', '$ wc -l a.txt', ['تعداد خط‌ها را می‌شمارد', 'فایل را پاک می‌کند', 'خط آخر را نشان می‌دهد'], 0, '-l یعنی lines.'),
-    fill('خط‌های فایل را مرتب‌شده نمایش بده.', '$ ___ names.txt', ['sort', 'order', 'grep'], 0, 'sort خط‌ها را مرتب می‌کند.'),
-    order('دو خط در فایل بنویس و مرتب‌شده چاپشان کن.', ['echo "b" > n.txt', 'echo "a" >> n.txt', 'sort n.txt'], 'اول > فایل را می‌سازد و بعد >> اضافه می‌کند.'),
+{ title: 'Next steps', lessons: [
+  { id: 'lx-text', title: 'Working with text', icon: 'checklist', intro: 'head and tail show the start and end of a file; sort and wc order and count it.', questions: [
+    fill('See the first lines of the file.', '$ ___ app.log', ['head', 'tail', 'top'], 0, 'head shows the first ten lines.'),
+    fill('See the last lines of the file.', '$ ___ app.log', ['tail', 'head', 'end'], 0, 'tail shows the last ten lines.'),
+    choice('What does this command do?', '$ wc -l a.txt', ['Counts the lines', 'Erases the file', 'Shows the last line'], 0, '-l means lines.'),
+    fill('Show the lines of the file sorted.', '$ ___ names.txt', ['sort', 'order', 'grep'], 0, 'sort orders the lines.'),
+    order('Write two lines to a file and print them sorted.', ['echo "b" > n.txt', 'echo "a" >> n.txt', 'sort n.txt'], 'First > creates the file, then >> adds to it.'),
   ]},
-  { id: 'lx-env', title: 'متغیرهای محیطی', icon: 'database', intro: 'شِل متغیر دارد. برای خواندن مقدارش $ قبل از اسم می‌آید.', questions: [
-    fill('مسیر خانه را چاپ کن.', '$ echo ___HOME', ['$', '&', '#'], 0, '$HOME مسیر پوشه‌ی خانه است.'),
-    fill('متغیری بساز که برنامه‌های دیگر هم ببینند.', '$ ___ NAME=Ali', ['export', 'echo', 'read'], 0, 'export متغیر را به برنامه‌های فرزند می‌دهد.'),
-    choice('PATH چیست؟', '', ['پوشه‌هایی که دستورها در آن‌ها جستجو می‌شوند', 'رمز کاربر', 'تاریخچه‌ی دستورها'], 0, 'echo $PATH را امتحان کن.'),
-    choice('خروجی چیست؟', 'NAME=Ali\necho "Hi $NAME"', ['Hi Ali', 'Hi $NAME', 'Hi NAME'], 0, 'داخل کوتیشن دوتایی متغیر جایگزین می‌شود.'),
-    choice('این دستور چه می‌کند؟', '$ which ls', ['مسیر برنامه‌ی ls را نشان می‌دهد', 'ls را پاک می‌کند', 'راهنمای ls را باز می‌کند'], 0, 'which محل دستور را پیدا می‌کند.'),
+  { id: 'lx-env', title: 'Environment variables', icon: 'database', intro: 'The shell has variables. Put $ before the name to read one.', questions: [
+    fill('Print the home path.', '$ echo ___HOME', ['$', '&', '#'], 0, '$HOME is the path of your home folder.'),
+    fill('Create a variable that other programs can see too.', '$ ___ NAME=Ali', ['export', 'echo', 'read'], 0, 'export passes a variable on to child programs.'),
+    choice('What is PATH?', '', ['The folders searched for commands', 'The user\'s password', 'The command history'], 0, 'Try echo $PATH.'),
+    choice('What is the output?', 'NAME=Ali\necho "Hi $NAME"', ['Hi Ali', 'Hi $NAME', 'Hi NAME'], 0, 'Inside double quotes the variable is replaced.'),
+    choice('What does this command do?', '$ which ls', ['Shows the path of the ls program', 'Erases ls', 'Opens the manual for ls'], 0, 'which finds where a command lives.'),
   ]},
-  { id: 'lx-net', title: 'شبکه', icon: 'wifi', intro: 'از ترمینال می‌شود اتصال را بررسی کرد، فایل گرفت و به سرور دیگری وصل شد.', questions: [
-    fill('اتصال به یک سایت را بررسی کن.', '$ ___ google.com', ['ping', 'pwd', 'cat'], 0, 'ping بسته می‌فرستد و منتظر جواب می‌ماند.'),
-    choice('این دستور چه می‌کند؟', '$ curl https://example.com', ['محتوای آدرس را می‌گیرد و چاپ می‌کند', 'سایت را فشرده می‌کند', 'پوشه‌ای به اسم سایت می‌سازد'], 0, 'curl برای درخواست‌های شبکه است.'),
-    choice('wget بیشتر برای چیست؟', '', ['دانلود فایل', 'حذف فایل', 'تغییر مجوز'], 0, 'wget فایل را ذخیره می‌کند.'),
-    fill('به یک سرور وصل شو.', '$ ___ ali@server', ['ssh', 'cp', 'cd'], 0, 'ssh اتصال امن از راه دور است.'),
-    choice('کدام آدرس IP دستگاه را نشان می‌دهد؟', '', ['ip addr', 'pwd', 'ls -a'], 0, 'ip addr کارت‌های شبکه را لیست می‌کند.'),
+  { id: 'lx-net', title: 'Networking', icon: 'wifi', intro: 'From the terminal you can test a connection, download files and connect to another server.', questions: [
+    fill('Check the connection to a website.', '$ ___ google.com', ['ping', 'pwd', 'cat'], 0, 'ping sends a packet and waits for a reply.'),
+    choice('What does this command do?', '$ curl https://example.com', ['Fetches the content of the address and prints it', 'Compresses the website', 'Creates a folder named after the site'], 0, 'curl is for network requests.'),
+    choice('What is wget mostly for?', '', ['Downloading files', 'Deleting files', 'Changing permissions'], 0, 'wget saves the file.'),
+    fill('Connect to a server.', '$ ___ ali@server', ['ssh', 'cp', 'cd'], 0, 'ssh is a secure remote connection.'),
+    choice('Which one shows the device\'s IP address?', '', ['ip addr', 'pwd', 'ls -a'], 0, 'ip addr lists the network interfaces.'),
   ]},
-  { id: 'lx-pack', title: 'نصب برنامه', icon: 'download', intro: 'در Ubuntu و Debian برنامه‌ها با apt نصب می‌شوند.', questions: [
-    fill('git را نصب کن.', '$ sudo apt ___ git', ['install', 'add', 'get'], 0, 'apt install بسته را نصب می‌کند.'),
-    choice('این دستور چه می‌کند؟', '$ sudo apt update', ['فهرست بسته‌ها را به‌روز می‌کند', 'همه‌ی برنامه‌ها را حذف می‌کند', 'سیستم را خاموش می‌کند'], 0, 'update چیزی را ارتقا نمی‌دهد.'),
-    choice('این دستور چه می‌کند؟', '$ sudo apt upgrade', ['برنامه‌های نصب‌شده را ارتقا می‌دهد', 'فقط فهرست بسته‌ها را می‌گیرد', 'یک کاربر تازه می‌سازد'], 0, 'معمولا بعد از update اجرا می‌شود.'),
-    fill('git را حذف کن.', '$ sudo apt ___ git', ['remove', 'delete', 'erase'], 0, 'apt remove بسته را برمی‌دارد.'),
-    order('فهرست را به‌روز کن، نصب کن و امتحان کن.', ['sudo apt update', 'sudo apt install git', 'git --version'], 'اول update، بعد install.'),
+  { id: 'lx-pack', title: 'Installing programs', icon: 'download', intro: 'On Ubuntu and Debian, programs are installed with apt.', questions: [
+    fill('Install git.', '$ sudo apt ___ git', ['install', 'add', 'get'], 0, 'apt install installs a package.'),
+    choice('What does this command do?', '$ sudo apt update', ['Refreshes the package list', 'Removes all programs', 'Shuts the system down'], 0, 'update does not upgrade anything.'),
+    choice('What does this command do?', '$ sudo apt upgrade', ['Upgrades the installed programs', 'Only fetches the package list', 'Creates a new user'], 0, 'It is usually run after update.'),
+    fill('Remove git.', '$ sudo apt ___ git', ['remove', 'delete', 'erase'], 0, 'apt remove uninstalls a package.'),
+    order('Update the list, install and test.', ['sudo apt update', 'sudo apt install git', 'git --version'], 'First update, then install.'),
   ]},
-  { id: 'lx-tar', title: 'فشرده‌سازی و مالکیت', icon: 'folder', intro: 'با tar فایل‌ها را بسته‌بندی می‌کنی و با chown مالک فایل را عوض می‌کنی.', questions: [
-    choice('این دستور چه می‌کند؟', '$ tar -czf a.tar.gz data', ['پوشه‌ی data را فشرده می‌کند', 'فایل فشرده را باز می‌کند', 'پوشه‌ی data را حذف می‌کند'], 0, 'c یعنی create.'),
-    fill('فایل فشرده را باز کن.', '$ tar -___ a.tar.gz', ['xzf', 'czf', 'rm'], 0, 'x یعنی extract.'),
-    choice('whoami چه چیزی نشان می‌دهد؟', '', ['نام کاربر فعلی', 'آدرس IP', 'مسیر فعلی'], 0, 'اسمش یعنی «من کیستم».'),
-    fill('مالک فایل را ali کن.', '$ sudo ___ ali file.txt', ['chown', 'chmod', 'whoami'], 0, 'chown یعنی change owner.'),
-    order('پوشه بساز، فایل بگذار و فشرده کن.', ['mkdir data', 'touch data/a.txt', 'tar -czf data.tar.gz data'], 'برای فشرده‌سازی باید پوشه وجود داشته باشد.'),
+  { id: 'lx-tar', title: 'Archives and ownership', icon: 'folder', intro: 'tar packs files together and chown changes who owns a file.', questions: [
+    choice('What does this command do?', '$ tar -czf a.tar.gz data', ['Compresses the data folder', 'Opens the compressed file', 'Deletes the data folder'], 0, 'c means create.'),
+    fill('Extract the compressed file.', '$ tar -___ a.tar.gz', ['xzf', 'czf', 'rm'], 0, 'x means extract.'),
+    choice('What does whoami show?', '', ['The current user\'s name', 'The IP address', 'The current path'], 0, 'The name says it: "who am I".'),
+    fill('Make ali the owner of the file.', '$ sudo ___ ali file.txt', ['chown', 'chmod', 'whoami'], 0, 'chown means change owner.'),
+    order('Create a folder, add a file and compress it.', ['mkdir data', 'touch data/a.txt', 'tar -czf data.tar.gz data'], 'You need a folder before you can compress it.'),
   ]},
 ]},
 ]};

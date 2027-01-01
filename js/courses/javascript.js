@@ -1,76 +1,76 @@
 COURSES.js = { name: 'JavaScript', icon: 'js', units: [
-{ title: 'مبانی', lessons: [
-  { id: 'print', title: 'اولین کد', icon: 'rocket', intro: 'دستور console.log هر چیزی را در خروجی چاپ می‌کند. متن باید داخل کوتیشن باشد.', questions: [
-    choice('این کد چه چیزی چاپ می‌کند؟', 'console.log("سلام");', ['سلام', 'console', '"log"'], 0, 'محتوای داخل کوتیشن چاپ می‌شود.'),
-    fill('کد را کامل کن تا متن چاپ شود.', 'console.___("Codely");', ['log', 'print', 'write'], 0, 'در JavaScript از console.log استفاده می‌کنیم.'),
-    choice('کدام خط درست است؟', '', ['console.log("Hi");', 'console.log(Hi");', 'consol.log("Hi");'], 0, 'املای console و هر دو کوتیشن مهم است.'),
-    choice('خروجی چیست؟', 'console.log(2 + 3);', ['5', '2 + 3', '23'], 0, 'عددها بدون کوتیشن محاسبه می‌شوند.'),
-    order('خط‌ها را طوری بچین که ۱، ۲، ۳ چاپ شود.', ['console.log(1);', 'console.log(2);', 'console.log(3);'], 'کد از بالا به پایین اجرا می‌شود.'),
+{ title: 'Basics', lessons: [
+  { id: 'print', title: 'First code', icon: 'rocket', intro: 'The console.log command prints anything to the output. Text must be inside quotes.', questions: [
+    choice('What does this code print?', 'console.log("Hello");', ['Hello', 'console', '"log"'], 0, 'What is inside the quotes gets printed.'),
+    fill('Complete the code so the text is printed.', 'console.___("Codely");', ['log', 'print', 'write'], 0, 'In JavaScript we use console.log.'),
+    choice('Which line is correct?', '', ['console.log("Hi");', 'console.log(Hi");', 'consol.log("Hi");'], 0, 'The spelling of console and both quotes matter.'),
+    choice('What is the output?', 'console.log(2 + 3);', ['5', '2 + 3', '23'], 0, 'Numbers without quotes are calculated.'),
+    order('Arrange the lines so that 1, 2, 3 is printed.', ['console.log(1);', 'console.log(2);', 'console.log(3);'], 'Code runs from top to bottom.'),
   ]},
-  { id: 'vars', title: 'متغیرها', icon: 'database', intro: 'متغیر مثل یک جعبه‌ی اسم‌دار است. با let ساخته می‌شود و مقدارش قابل تغییر است؛ const ثابت می‌ماند.', questions: [
-    fill('یک متغیر بساز.', '___ age = 12;', ['let', 'var=', 'make'], 0, 'با let متغیر تعریف می‌کنیم.'),
-    choice('خروجی چیست؟', 'let x = 4;\nx = 9;\nconsole.log(x);', ['9', '4', 'x'], 0, 'آخرین مقدار باقی می‌ماند.'),
-    choice('برای مقداری که تغییر نمی‌کند کدام بهتر است؟', '', ['const', 'let', 'log'], 0, 'const یعنی ثابت.'),
-    order('اول متغیر را بساز، بعد تغییرش بده، بعد چاپ کن.', ['let score = 0;', 'score = 10;', 'console.log(score);'], 'متغیر باید قبل از استفاده ساخته شود.'),
-    fill('نام را چاپ کن.', 'const name = "Ali";\nconsole.log(___);', ['name', '"name"', 'Ali'], 0, 'بدون کوتیشن، مقدار متغیر خوانده می‌شود.'),
+  { id: 'vars', title: 'Variables', icon: 'database', intro: 'A variable is like a box with a name. You create it with let and can change its value; const stays fixed.', questions: [
+    fill('Create a variable.', '___ age = 12;', ['let', 'var=', 'make'], 0, 'We declare variables with let.'),
+    choice('What is the output?', 'let x = 4;\nx = 9;\nconsole.log(x);', ['9', '4', 'x'], 0, 'The last value stays.'),
+    choice('Which is better for a value that never changes?', '', ['const', 'let', 'log'], 0, 'const means constant.'),
+    order('Create the variable first, then change it, then print it.', ['let score = 0;', 'score = 10;', 'console.log(score);'], 'A variable must be created before it is used.'),
+    fill('Print the name.', 'const name = "Ali";\nconsole.log(___);', ['name', '"name"', 'Ali'], 0, 'Without quotes, the variable\'s value is read.'),
   ]},
-  { id: 'types', title: 'متن و عدد', icon: 'codewindow', intro: 'متن (string) داخل کوتیشن است و عدد (number) بدون کوتیشن. با + می‌شود متن‌ها را به هم چسباند.', questions: [
-    choice('کدام یک متن (string) است؟', '', ['"42"', '42', 'true'], 0, 'کوتیشن آن را به متن تبدیل می‌کند.'),
-    choice('خروجی چیست؟', 'console.log("2" + "3");', ['23', '5', '2+3'], 0, 'متن‌ها به هم می‌چسبند.'),
-    fill('دو متن را به هم بچسبان.', 'console.log("Code" ___ "ly");', ['+', '&', ','], 0, 'عملگر + متن‌ها را وصل می‌کند.'),
-    choice('خروجی چیست؟', 'console.log("Hello".length);', ['5', '4', 'Hello'], 0, 'length تعداد حروف است.'),
-    choice('نوع مقدار true چیست؟', '', ['boolean', 'string', 'number'], 0, 'true و false مقدارهای منطقی هستند.'),
+  { id: 'types', title: 'Text and numbers', icon: 'codewindow', intro: 'Text (a string) goes inside quotes; a number has no quotes. You can join strings with +.', questions: [
+    choice('Which one is a string?', '', ['"42"', '42', 'true'], 0, 'Quotes turn it into text.'),
+    choice('What is the output?', 'console.log("2" + "3");', ['23', '5', '2+3'], 0, 'The strings are joined together.'),
+    fill('Join the two strings.', 'console.log("Code" ___ "ly");', ['+', '&', ','], 0, 'The + operator joins strings.'),
+    choice('What is the output?', 'console.log("Hello".length);', ['5', '4', 'Hello'], 0, 'length is the number of characters.'),
+    choice('What is the type of true?', '', ['boolean', 'string', 'number'], 0, 'true and false are boolean values.'),
   ]},
-  { id: 'if', title: 'شرط‌ها', icon: 'puzzle', intro: 'با if فقط وقتی شرط درست باشد کد اجرا می‌شود. else حالت دیگر است.', questions: [
-    fill('شرط را بنویس.', '___ (age >= 18) {\n  console.log("بزرگسال");\n}', ['if', 'for', 'let'], 0, 'if یعنی «اگر».'),
-    choice('خروجی چیست؟', 'let n = 3;\nif (n > 5) {\n  console.log("A");\n} else {\n  console.log("B");\n}', ['B', 'A', 'هیچ‌کدام'], 0, '۳ بزرگ‌تر از ۵ نیست.'),
-    choice('کدام برای «برابر بودن» است؟', '', ['===', '=', '=>'], 0, '= مقداردهی است و === مقایسه.'),
-    order('اگر باران بود «چتر» و وگرنه «آفتاب» چاپ شود.', ['if (rain) {', '  console.log("چتر");', '} else {', '  console.log("آفتاب");', '}'], 'else بعد از بسته شدن if می‌آید.'),
-    choice('خروجی چیست؟', 'console.log(10 % 3 === 1);', ['true', 'false', '1'], 0, '% باقی‌مانده‌ی تقسیم است.'),
+  { id: 'if', title: 'Conditions', icon: 'puzzle', intro: 'With if, code runs only when the condition is true. else covers the other case.', questions: [
+    fill('Write the condition.', '___ (age >= 18) {\n  console.log("adult");\n}', ['if', 'for', 'let'], 0, 'if runs the code only when the condition holds.'),
+    choice('What is the output?', 'let n = 3;\nif (n > 5) {\n  console.log("A");\n} else {\n  console.log("B");\n}', ['B', 'A', 'Neither'], 0, '3 is not greater than 5.'),
+    choice('Which one checks for equality?', '', ['===', '=', '=>'], 0, '= assigns a value and === compares.'),
+    order('Print umbrella if it is raining, otherwise sun.', ['if (rain) {', '  console.log("umbrella");', '} else {', '  console.log("sun");', '}'], 'else comes after the if block is closed.'),
+    choice('What is the output?', 'console.log(10 % 3 === 1);', ['true', 'false', '1'], 0, '% is the remainder of a division.'),
   ]},
-  { id: 'loops', title: 'حلقه‌ها', icon: 'gear', intro: 'حلقه‌ی for یک کار را چند بار تکرار می‌کند: شروع؛ شرط؛ قدم.', questions: [
-    fill('حلقه را بساز.', '___ (let i = 0; i < 3; i++) {\n  console.log(i);\n}', ['for', 'if', 'loop'], 0, 'حلقه با for شروع می‌شود.'),
-    choice('چند بار چاپ می‌شود؟', 'for (let i = 0; i < 4; i++) {\n  console.log("Hi");\n}', ['4', '3', '5'], 0, 'i برابر ۰ تا ۳ است.'),
-    choice('خروجی به ترتیب چیست؟', 'for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}', ['1 2 3', '0 1 2', '1 2'], 0, 'شرط <= خود ۳ را هم شامل می‌شود.'),
-    fill('i را هر بار یکی زیاد کن.', 'for (let i = 0; i < 5; ___) {}', ['i++', 'i--', 'i+'], 0, '++ یعنی یکی اضافه کن.'),
-    order('جمع ۱ تا ۳ را حساب کن.', ['let sum = 0;', 'for (let i = 1; i <= 3; i++) {', '  sum = sum + i;', '}', 'console.log(sum);'], 'متغیر جمع بیرون از حلقه ساخته می‌شود.'),
+  { id: 'loops', title: 'Loops', icon: 'gear', intro: 'A for loop repeats a task: start; condition; step.', questions: [
+    fill('Create the loop.', '___ (let i = 0; i < 3; i++) {\n  console.log(i);\n}', ['for', 'if', 'loop'], 0, 'This loop starts with for.'),
+    choice('How many times is it printed?', 'for (let i = 0; i < 4; i++) {\n  console.log("Hi");\n}', ['4', '3', '5'], 0, 'i goes from 0 to 3.'),
+    choice('What is printed, in order?', 'for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}', ['1 2 3', '0 1 2', '1 2'], 0, 'The condition <= includes 3 itself.'),
+    fill('Increase i by one each time.', 'for (let i = 0; i < 5; ___) {}', ['i++', 'i--', 'i+'], 0, '++ means add one.'),
+    order('Add up 1 to 3.', ['let sum = 0;', 'for (let i = 1; i <= 3; i++) {', '  sum = sum + i;', '}', 'console.log(sum);'], 'The total variable is created outside the loop.'),
   ]},
 ]},
-{ title: 'گام بعدی', lessons: [
-  { id: 'js-arrays', title: 'آرایه‌ها', icon: 'books', intro: 'آرایه چند مقدار را به ترتیب نگه می‌دارد. شماره‌ی خانه‌ها (اندیس) از 0 شروع می‌شود.', questions: [
-    choice('خروجی چیست؟', 'const a = [5, 8, 2];\nconsole.log(a[0]);', ['5', '8', '2'], 0, 'اولین خانه اندیس 0 دارد.'),
-    fill('تعداد اعضا را چاپ کن.', 'const a = [5, 8, 2];\nconsole.log(a.___);', ['length', 'size', 'count'], 0, 'length تعداد اعضای آرایه است.'),
-    fill('عدد 4 را به آخر آرایه اضافه کن.', 'const a = [1, 2, 3];\na.___(4);\nconsole.log(a.length);', ['push', 'add', 'append'], 0, 'push به انتهای آرایه اضافه می‌کند.'),
-    choice('خروجی چیست؟', 'const a = [1, 2, 3];\na.pop();\nconsole.log(a.length);', ['2', '3', '1'], 0, 'pop آخرین عضو را برمی‌دارد.'),
-    order('آرایه بساز، عضو اضافه کن و چاپش کن.', ['const a = [];', 'a.push("x");', 'console.log(a[0]);'], 'آرایه باید قبل از استفاده ساخته شود.'),
+{ title: 'Next steps', lessons: [
+  { id: 'js-arrays', title: 'Arrays', icon: 'books', intro: 'An array keeps several values in order. Positions (indexes) start at 0.', questions: [
+    choice('What is the output?', 'const a = [5, 8, 2];\nconsole.log(a[0]);', ['5', '8', '2'], 0, 'The first slot has index 0.'),
+    fill('Print the number of items.', 'const a = [5, 8, 2];\nconsole.log(a.___);', ['length', 'size', 'count'], 0, 'length is the number of items in an array.'),
+    fill('Add the number 4 to the end of the array.', 'const a = [1, 2, 3];\na.___(4);\nconsole.log(a.length);', ['push', 'add', 'append'], 0, 'push adds to the end of an array.'),
+    choice('What is the output?', 'const a = [1, 2, 3];\na.pop();\nconsole.log(a.length);', ['2', '3', '1'], 0, 'pop removes the last item.'),
+    order('Create an array, add an item and print it.', ['const a = [];', 'a.push("x");', 'console.log(a[0]);'], 'The array must be created before it is used.'),
   ]},
-  { id: 'js-func', title: 'تابع‌ها', icon: 'gear', intro: 'تابع یک تکه کد اسم‌دار است که هر وقت خواستی صدایش می‌زنی و می‌تواند با return نتیجه بدهد.', questions: [
-    fill('یک تابع بساز.', '___ hello() {\n  console.log("Hi");\n}\nhello();', ['function', 'def', 'func'], 0, 'در JavaScript از function استفاده می‌کنیم.'),
-    choice('خروجی چیست؟', 'function twice(n) {\n  return n * 2;\n}\nconsole.log(twice(4));', ['8', '4', '6'], 0, '4 در 2 ضرب می‌شود.'),
-    fill('نتیجه را برگردان.', 'function one() {\n  ___ 1;\n}\nconsole.log(one());', ['return', 'print', 'give'], 0, 'return مقدار را به بیرون تابع می‌دهد.'),
-    choice('خروجی چیست؟', 'const add = (a, b) => a + b;\nconsole.log(add(2, 3));', ['5', '23', 'a + b'], 0, 'به این شکل تابع فلشی می‌گویند.'),
-    order('تابع را تعریف کن و بعد صدا بزن.', ['const add = (a, b) => {', '  return a + b;', '};', 'console.log(add(1, 2));'], 'تابعی که با const ساخته شود باید قبل از صدا زدن تعریف شده باشد.'),
+  { id: 'js-func', title: 'Functions', icon: 'gear', intro: 'A function is a named piece of code. You call it whenever you like, and it can give a result with return.', questions: [
+    fill('Create a function.', '___ hello() {\n  console.log("Hi");\n}\nhello();', ['function', 'def', 'func'], 0, 'In JavaScript we use function.'),
+    choice('What is the output?', 'function twice(n) {\n  return n * 2;\n}\nconsole.log(twice(4));', ['8', '4', '6'], 0, '4 is multiplied by 2.'),
+    fill('Return the result.', 'function one() {\n  ___ 1;\n}\nconsole.log(one());', ['return', 'print', 'give'], 0, 'return sends a value out of the function.'),
+    choice('What is the output?', 'const add = (a, b) => a + b;\nconsole.log(add(2, 3));', ['5', '23', 'a + b'], 0, 'This form is called an arrow function.'),
+    order('Define the function, then call it.', ['const add = (a, b) => {', '  return a + b;', '};', 'console.log(add(1, 2));'], 'A function made with const must be defined before it is called.'),
   ]},
-  { id: 'js-obj', title: 'شیءها', icon: 'database', intro: 'شیء (object) اطلاعات را به شکل کلید و مقدار نگه می‌دارد و با نقطه به آن‌ها می‌رسیم.', questions: [
-    choice('خروجی چیست؟', 'const u = { name: "Sara", age: 20 };\nconsole.log(u.name);', ['Sara', 'name', '20'], 0, 'u.name مقدارِ کلید name است.'),
-    fill('سن را چاپ کن.', 'const u = { age: 20 };\nconsole.log(u___age);', ['.', '->', '::'], 0, 'با نقطه به ویژگی‌ها می‌رسیم.'),
-    choice('خروجی چیست؟', 'const u = { age: 10 };\nu.age = 11;\nconsole.log(u.age);', ['11', '10', 'خطا می‌دهد'], 0, 'در شیءِ const ویژگی‌ها قابل تغییرند.'),
-    choice('کدام به شکل «کلید: مقدار» است؟', '', ['{ x: 1 }', '[1, 2]', '"x"'], 0, 'شیء با آکولاد ساخته می‌شود.'),
-    order('ماشین بساز، سرعتش را تنظیم و چاپ کن.', ['const car = {};', 'car.speed = 100;', 'console.log(car.speed);'], 'اول شیء، بعد ویژگی.'),
+  { id: 'js-obj', title: 'Objects', icon: 'database', intro: 'An object stores data as keys and values, and we reach them with a dot.', questions: [
+    choice('What is the output?', 'const u = { name: "Sara", age: 20 };\nconsole.log(u.name);', ['Sara', 'name', '20'], 0, 'u.name is the value of the name key.'),
+    fill('Print the age.', 'const u = { age: 20 };\nconsole.log(u___age);', ['.', '->', '::'], 0, 'We reach properties with a dot.'),
+    choice('What is the output?', 'const u = { age: 10 };\nu.age = 11;\nconsole.log(u.age);', ['11', '10', 'It throws an error'], 0, 'The properties of a const object can still change.'),
+    choice('Which one has the "key: value" form?', '', ['{ x: 1 }', '[1, 2]', '"x"'], 0, 'Objects are made with curly braces.'),
+    order('Create a car, set its speed and print it.', ['const car = {};', 'car.speed = 100;', 'console.log(car.speed);'], 'First the object, then the property.'),
   ]},
-  { id: 'js-strings', title: 'کار با متن', icon: 'search', intro: 'متن‌ها ابزارهای آماده دارند. با بک‌تیک و ${ } می‌شود متغیر را وسط متن گذاشت.', questions: [
-    fill('متن را با حروف بزرگ چاپ کن.', 'console.log("js".___());', ['toUpperCase', 'upper', 'ToUpper'], 0, 'toUpperCase همه‌ی حروف را بزرگ می‌کند.'),
-    choice('خروجی چیست؟', 'console.log("Codely"[0]);', ['C', 'o', 'Codely'], 0, 'متن هم از اندیس 0 شروع می‌شود.'),
-    choice('خروجی چیست؟', 'const name = "Ali";\nconsole.log(`Hi ${name}`);', ['Hi Ali', 'Hi ${name}', 'Hi name'], 0, '${name} با مقدار متغیر جایگزین می‌شود.'),
-    choice('خروجی چیست؟', 'console.log("a,b,c".split(",").length);', ['3', '5', '2'], 0, 'split متن را تکه‌تکه می‌کند.'),
-    choice('خروجی چیست؟', 'console.log("Codely".includes("ode"));', ['true', 'false', 'ode'], 0, 'includes وجود یک تکه متن را بررسی می‌کند.'),
+  { id: 'js-strings', title: 'Working with text', icon: 'search', intro: 'Strings have built-in tools. With backticks and ${ } you can put a variable inside text.', questions: [
+    fill('Print the text in capital letters.', 'console.log("js".___());', ['toUpperCase', 'upper', 'ToUpper'], 0, 'toUpperCase makes every letter a capital.'),
+    choice('What is the output?', 'console.log("Codely"[0]);', ['C', 'o', 'Codely'], 0, 'Strings also start at index 0.'),
+    choice('What is the output?', 'const name = "Ali";\nconsole.log(`Hi ${name}`);', ['Hi Ali', 'Hi ${name}', 'Hi name'], 0, '${name} is replaced by the variable\'s value.'),
+    choice('What is the output?', 'console.log("a,b,c".split(",").length);', ['3', '5', '2'], 0, 'split cuts a string into pieces.'),
+    choice('What is the output?', 'console.log("Codely".includes("ode"));', ['true', 'false', 'ode'], 0, 'includes checks whether a piece of text is there.'),
   ]},
-  { id: 'js-higher', title: 'map و filter', icon: 'puzzle', intro: 'با for...of روی اعضا می‌چرخیم. map نتیجه‌ی جدید می‌سازد و filter بعضی اعضا را جدا می‌کند.', questions: [
-    fill('روی مقدارهای آرایه بچرخ.', 'for (const x ___ [7, 9]) {\n  console.log(x);\n}', ['of', 'in', 'at'], 0, 'of مقدارها را می‌دهد و in اندیس‌ها را.'),
-    choice('خروجی چیست؟', 'console.log([1, 2, 3].map(x => x * 2).join(" "));', ['2 4 6', '1 2 3', '12'], 0, 'map هر عضو را تبدیل می‌کند.'),
-    choice('خروجی چیست؟', 'console.log([1, 2, 3, 4].filter(x => x % 2 === 0).length);', ['2', '4', '6'], 0, 'فقط 2 و 4 زوج هستند.'),
-    choice('map چه می‌کند؟', '', ['آرایه‌ی جدیدی از نتیجه‌ها می‌سازد', 'آرایه را پاک می‌کند', 'فقط عضو اول را می‌دهد'], 0, 'آرایه‌ی اصلی تغییر نمی‌کند.'),
-    order('عددهای بزرگ‌تر از 1 را بشمار.', ['const nums = [1, 2, 3];', 'const big = nums.filter(n => n > 1);', 'console.log(big.length);'], 'اول داده، بعد پالایش، بعد نمایش.'),
+  { id: 'js-higher', title: 'map and filter', icon: 'puzzle', intro: 'for...of loops over items. map builds a new result and filter picks some items.', questions: [
+    fill('Loop over the values of the array.', 'for (const x ___ [7, 9]) {\n  console.log(x);\n}', ['of', 'in', 'at'], 0, 'of gives the values and in gives the indexes.'),
+    choice('What is the output?', 'console.log([1, 2, 3].map(x => x * 2).join(" "));', ['2 4 6', '1 2 3', '12'], 0, 'map transforms every item.'),
+    choice('What is the output?', 'console.log([1, 2, 3, 4].filter(x => x % 2 === 0).length);', ['2', '4', '6'], 0, 'Only 2 and 4 are even.'),
+    choice('What does map do?', '', ['Builds a new array of results', 'Empties the array', 'Returns only the first item'], 0, 'The original array does not change.'),
+    order('Count the numbers greater than 1.', ['const nums = [1, 2, 3];', 'const big = nums.filter(n => n > 1);', 'console.log(big.length);'], 'First the data, then filter, then show.'),
   ]},
 ]},
 ]};

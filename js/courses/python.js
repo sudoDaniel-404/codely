@@ -1,76 +1,76 @@
 COURSES.py = { name: 'Python', icon: 'python', units: [
-{ title: 'مبانی', lessons: [
-  { id: 'py-print', title: 'اولین کد', icon: 'rocket', intro: 'دستور print هر چیزی را در خروجی چاپ می‌کند. متن باید داخل کوتیشن باشد.', questions: [
-    choice('این کد چه چیزی چاپ می‌کند؟', 'print("سلام")', ['سلام', 'print', '"سلام"'], 0, 'کوتیشن‌ها چاپ نمی‌شوند.'),
-    fill('کد را کامل کن تا متن چاپ شود.', '___("Codely")', ['print', 'echo', 'console.log'], 0, 'در Python از print استفاده می‌کنیم.'),
-    choice('کدام خط درست است؟', '', ['print("Hi")', 'print(Hi")', 'Print("Hi")'], 0, 'Python به حروف بزرگ و کوچک حساس است.'),
-    choice('خروجی چیست؟', 'print(2 + 3)', ['5', '2 + 3', '23'], 0, 'عددها بدون کوتیشن محاسبه می‌شوند.'),
-    order('خط‌ها را طوری بچین که ۱، ۲، ۳ چاپ شود.', ['print(1)', 'print(2)', 'print(3)'], 'کد از بالا به پایین اجرا می‌شود.'),
+{ title: 'Basics', lessons: [
+  { id: 'py-print', title: 'First code', icon: 'rocket', intro: 'The print command shows anything on the output. Text must be inside quotes.', questions: [
+    choice('What does this code print?', 'print("Hello")', ['Hello', 'print', '"Hello"'], 0, 'The quotes are not printed.'),
+    fill('Complete the code so the text is printed.', '___("Codely")', ['print', 'echo', 'console.log'], 0, 'In Python we use print.'),
+    choice('Which line is correct?', '', ['print("Hi")', 'print(Hi")', 'Print("Hi")'], 0, 'Python is case-sensitive.'),
+    choice('What is the output?', 'print(2 + 3)', ['5', '2 + 3', '23'], 0, 'Numbers without quotes are calculated.'),
+    order('Arrange the lines so that 1, 2, 3 is printed.', ['print(1)', 'print(2)', 'print(3)'], 'Code runs from top to bottom.'),
   ]},
-  { id: 'py-vars', title: 'متغیرها', icon: 'database', intro: 'متغیر مثل یک جعبه‌ی اسم‌دار است. در Python بدون کلمه‌ی خاص و فقط با = ساخته می‌شود.', questions: [
-    fill('مقدار ۱۲ را در age بگذار.', 'age ___ 12', ['=', '==', ':'], 0, 'یک علامت = یعنی مقداردهی.'),
-    choice('خروجی چیست؟', 'x = 4\nx = 9\nprint(x)', ['9', '4', 'x'], 0, 'آخرین مقدار باقی می‌ماند.'),
-    choice('کدام اسم برای متغیر مجاز است؟', '', ['my_name', '2name', 'my-name'], 0, 'اسم با عدد شروع نمی‌شود و خط تیره ندارد.'),
-    order('متغیر را با 0 بساز، آن را 10 کن و بعد چاپش کن.', ['score = 0', 'score = 10', 'print(score)'], 'متغیر باید قبل از استفاده ساخته شود.'),
-    fill('نام را چاپ کن.', 'name = "Ali"\nprint(___)', ['name', '"name"', 'Ali'], 0, 'بدون کوتیشن، مقدار متغیر خوانده می‌شود.'),
+  { id: 'py-vars', title: 'Variables', icon: 'database', intro: 'A variable is like a box with a name. In Python you create it with just =, no keyword needed.', questions: [
+    fill('Put the value 12 into age.', 'age ___ 12', ['=', '==', ':'], 0, 'A single = assigns a value.'),
+    choice('What is the output?', 'x = 4\nx = 9\nprint(x)', ['9', '4', 'x'], 0, 'The last value stays.'),
+    choice('Which name is allowed for a variable?', '', ['my_name', '2name', 'my-name'], 0, 'A name cannot start with a digit or contain a hyphen.'),
+    order('Create the variable with 0, set it to 10, then print it.', ['score = 0', 'score = 10', 'print(score)'], 'A variable must be created before it is used.'),
+    fill('Print the name.', 'name = "Ali"\nprint(___)', ['name', '"name"', 'Ali'], 0, 'Without quotes, the variable\'s value is read.'),
   ]},
-  { id: 'py-types', title: 'متن و عدد', icon: 'codewindow', intro: 'متن (str) داخل کوتیشن است و عدد صحیح (int) بدون کوتیشن.', questions: [
-    choice('کدام یک متن (str) است؟', '', ['"42"', '42', 'True'], 0, 'کوتیشن آن را به متن تبدیل می‌کند.'),
-    choice('خروجی چیست؟', 'print("2" + "3")', ['23', '5', '2+3'], 0, 'متن‌ها به هم می‌چسبند.'),
-    fill('طول متن را بگیر.', 'print(___("Hello"))', ['len', 'length', 'size'], 0, 'تابع len تعداد حروف را می‌دهد.'),
-    choice('خروجی چیست؟', 'print("ha" * 3)', ['hahaha', 'ha3', 'ha ha ha'], 0, 'ضرب متن در عدد آن را تکرار می‌کند.'),
-    fill('متن را به عدد تبدیل کن.', 'n = ___("7") + 1', ['int', 'str', 'num'], 0, 'int متن عددی را به عدد صحیح تبدیل می‌کند.'),
+  { id: 'py-types', title: 'Text and numbers', icon: 'codewindow', intro: 'Text (str) goes inside quotes; a whole number (int) has no quotes.', questions: [
+    choice('Which one is a str?', '', ['"42"', '42', 'True'], 0, 'Quotes turn it into text.'),
+    choice('What is the output?', 'print("2" + "3")', ['23', '5', '2+3'], 0, 'The strings are joined together.'),
+    fill('Get the length of the text.', 'print(___("Hello"))', ['len', 'length', 'size'], 0, 'The len function counts the characters.'),
+    choice('What is the output?', 'print("ha" * 3)', ['hahaha', 'ha3', 'ha ha ha'], 0, 'Multiplying text by a number repeats it.'),
+    fill('Convert the text to a number.', 'n = ___("7") + 1', ['int', 'str', 'num'], 0, 'int turns numeric text into a whole number.'),
   ]},
-  { id: 'py-if', title: 'شرط‌ها', icon: 'puzzle', intro: 'بعد از شرط if دونقطه می‌آید و کدِ داخل آن با تورفتگی نوشته می‌شود.', questions: [
-    fill('شرط را کامل کن.', 'if age >= 18___\n    print("adult")', [':', ';', '{'], 0, 'در Python بعد از شرط دونقطه می‌گذاریم.'),
-    choice('خروجی چیست؟', 'n = 3\nif n > 5:\n    print("A")\nelse:\n    print("B")', ['B', 'A', 'هیچ‌کدام'], 0, '۳ بزرگ‌تر از ۵ نیست.'),
-    choice('کدام برای مقایسه‌ی برابری است؟', '', ['==', '=', '=>'], 0, '= مقداردهی است و == مقایسه.'),
-    order('اگر باران بود umbrella و وگرنه sun چاپ شود.', ['if rain:', '    print("umbrella")', 'else:', '    print("sun")'], 'تورفتگی مشخص می‌کند هر خط داخل کدام بخش است.'),
-    choice('خروجی چیست؟', 'print(10 % 3 == 1)', ['True', 'False', '1'], 0, '% باقی‌مانده‌ی تقسیم است.'),
+  { id: 'py-if', title: 'Conditions', icon: 'puzzle', intro: 'An if condition ends with a colon, and the code inside it is indented.', questions: [
+    fill('Complete the condition.', 'if age >= 18___\n    print("adult")', [':', ';', '{'], 0, 'In Python a colon follows the condition.'),
+    choice('What is the output?', 'n = 3\nif n > 5:\n    print("A")\nelse:\n    print("B")', ['B', 'A', 'Neither'], 0, '3 is not greater than 5.'),
+    choice('Which one compares for equality?', '', ['==', '=', '=>'], 0, '= assigns a value and == compares.'),
+    order('Print umbrella if it is raining, otherwise sun.', ['if rain:', '    print("umbrella")', 'else:', '    print("sun")'], 'Indentation shows which block each line belongs to.'),
+    choice('What is the output?', 'print(10 % 3 == 1)', ['True', 'False', '1'], 0, '% is the remainder of a division.'),
   ]},
-  { id: 'py-loops', title: 'حلقه‌ها', icon: 'gear', intro: 'حلقه‌ی for همراه range یک کار را چند بار تکرار می‌کند.', questions: [
-    fill('حلقه را بساز.', '___ i in range(3):\n    print(i)', ['for', 'if', 'loop'], 0, 'حلقه با for شروع می‌شود.'),
-    choice('چند بار چاپ می‌شود؟', 'for i in range(4):\n    print("Hi")', ['4', '3', '5'], 0, 'range(4) یعنی ۰ تا ۳.'),
-    choice('خروجی به ترتیب چیست؟', 'for i in range(1, 4):\n    print(i)', ['1 2 3', '0 1 2', '1 2 3 4'], 0, 'عدد پایان range شامل نمی‌شود.'),
-    fill('تا وقتی شرط درست است تکرار کن.', 'n = 3\n___ n > 0:\n    n = n - 1', ['while', 'for', 'if'], 0, 'while تا وقتی شرط درست باشد تکرار می‌کند.'),
-    order('جمع ۱ تا ۳ را حساب کن.', ['total = 0', 'for i in range(1, 4):', '    total = total + i', 'print(total)'], 'خط آخر تورفتگی ندارد، پس بعد از حلقه اجرا می‌شود.'),
+  { id: 'py-loops', title: 'Loops', icon: 'gear', intro: 'A for loop with range repeats a task several times.', questions: [
+    fill('Create the loop.', '___ i in range(3):\n    print(i)', ['for', 'if', 'loop'], 0, 'This loop starts with for.'),
+    choice('How many times is it printed?', 'for i in range(4):\n    print("Hi")', ['4', '3', '5'], 0, 'range(4) means 0 to 3.'),
+    choice('What is printed, in order?', 'for i in range(1, 4):\n    print(i)', ['1 2 3', '0 1 2', '1 2 3 4'], 0, 'The end number of range is not included.'),
+    fill('Repeat while the condition is true.', 'n = 3\n___ n > 0:\n    n = n - 1', ['while', 'for', 'if'], 0, 'while repeats as long as the condition is true.'),
+    order('Add up 1 to 3.', ['total = 0', 'for i in range(1, 4):', '    total = total + i', 'print(total)'], 'The last line is not indented, so it runs after the loop.'),
   ]},
 ]},
-{ title: 'گام بعدی', lessons: [
-  { id: 'py-lists', title: 'لیست‌ها', icon: 'books', intro: 'لیست چند مقدار را به ترتیب نگه می‌دارد. اندیس از 0 شروع می‌شود و -1 یعنی آخرین عضو.', questions: [
-    choice('خروجی چیست؟', 'a = [5, 8, 2]\nprint(a[0])', ['5', '8', '2'], 0, 'اولین خانه اندیس 0 دارد.'),
-    fill('تعداد اعضا را چاپ کن.', 'a = [5, 8, 2]\nprint(___(a))', ['len', 'size', 'count'], 0, 'len طول لیست را می‌دهد.'),
-    fill('عدد 4 را به آخر لیست اضافه کن.', 'a = [1, 2, 3]\na.___(4)\nprint(len(a))', ['append', 'push', 'add'], 0, 'append به انتهای لیست اضافه می‌کند.'),
-    choice('خروجی چیست؟', 'a = [1, 2, 3]\nprint(a[-1])', ['3', '1', 'خطا می‌دهد'], 0, '-1 آخرین عضو است.'),
-    order('لیست بساز، عضو اضافه کن و چاپش کن.', ['a = []', 'a.append("x")', 'print(a[0])'], 'لیست باید قبل از استفاده ساخته شود.'),
+{ title: 'Next steps', lessons: [
+  { id: 'py-lists', title: 'Lists', icon: 'books', intro: 'A list keeps several values in order. Indexes start at 0, and -1 means the last item.', questions: [
+    choice('What is the output?', 'a = [5, 8, 2]\nprint(a[0])', ['5', '8', '2'], 0, 'The first slot has index 0.'),
+    fill('Print the number of items.', 'a = [5, 8, 2]\nprint(___(a))', ['len', 'size', 'count'], 0, 'len gives the length of a list.'),
+    fill('Add the number 4 to the end of the list.', 'a = [1, 2, 3]\na.___(4)\nprint(len(a))', ['append', 'push', 'add'], 0, 'append adds to the end of a list.'),
+    choice('What is the output?', 'a = [1, 2, 3]\nprint(a[-1])', ['3', '1', 'It throws an error'], 0, '-1 is the last item.'),
+    order('Create a list, add an item and print it.', ['a = []', 'a.append("x")', 'print(a[0])'], 'The list must be created before it is used.'),
   ]},
-  { id: 'py-func', title: 'تابع‌ها', icon: 'gear', intro: 'تابع با def ساخته می‌شود و با return نتیجه برمی‌گرداند. بدنه‌اش تورفتگی دارد.', questions: [
-    fill('یک تابع بساز.', '___ hello():\n    print("Hi")\n\nhello()', ['def', 'function', 'fn'], 0, 'در Python از def استفاده می‌کنیم.'),
-    choice('خروجی چیست؟', 'def twice(n):\n    return n * 2\n\nprint(twice(4))', ['8', '4', '6'], 0, '4 در 2 ضرب می‌شود.'),
-    fill('نتیجه را برگردان.', 'def one():\n    ___ 1\n\nprint(one())', ['return', 'print', 'give'], 0, 'return مقدار را به بیرون تابع می‌دهد.'),
-    choice('خروجی چیست؟', 'def greet(name="Ali"):\n    print("Hi " + name)\n\ngreet()', ['Hi Ali', 'Hi name', 'خطا می‌دهد'], 0, 'اگر ورودی ندهی، مقدار پیش‌فرض استفاده می‌شود.'),
-    order('تابع را تعریف کن و بعد صدا بزن.', ['def add(a, b):', '    return a + b', 'print(add(1, 2))'], 'تعریف تابع باید قبل از صدا زدن باشد.'),
+  { id: 'py-func', title: 'Functions', icon: 'gear', intro: 'A function is made with def and gives back a result with return. Its body is indented.', questions: [
+    fill('Create a function.', '___ hello():\n    print("Hi")\n\nhello()', ['def', 'function', 'fn'], 0, 'In Python we use def.'),
+    choice('What is the output?', 'def twice(n):\n    return n * 2\n\nprint(twice(4))', ['8', '4', '6'], 0, '4 is multiplied by 2.'),
+    fill('Return the result.', 'def one():\n    ___ 1\n\nprint(one())', ['return', 'print', 'give'], 0, 'return sends a value out of the function.'),
+    choice('What is the output?', 'def greet(name="Ali"):\n    print("Hi " + name)\n\ngreet()', ['Hi Ali', 'Hi name', 'It throws an error'], 0, 'If you pass nothing, the default value is used.'),
+    order('Define the function, then call it.', ['def add(a, b):', '    return a + b', 'print(add(1, 2))'], 'A function must be defined before it is called.'),
   ]},
-  { id: 'py-dict', title: 'دیکشنری', icon: 'database', intro: 'دیکشنری اطلاعات را به شکل کلید و مقدار نگه می‌دارد.', questions: [
-    choice('خروجی چیست؟', 'u = {"name": "Sara", "age": 20}\nprint(u["name"])', ['Sara', 'name', '20'], 0, 'کلید name مقدار Sara دارد.'),
-    fill('سن را چاپ کن.', 'u = {"age": 20}\nprint(u[___])', ['"age"', 'age', '20'], 0, 'کلید متنی باید داخل کوتیشن باشد.'),
-    choice('خروجی چیست؟', 'u = {"age": 10}\nu["age"] = 11\nprint(u["age"])', ['11', '10', '21'], 0, 'مقدار کلید عوض می‌شود.'),
-    choice('کدام دیکشنری است؟', '', ['{"x": 1}', '[1, 2]', '(1, 2)'], 0, 'دیکشنری کلید و مقدار دارد.'),
-    order('ماشین بساز، سرعتش را تنظیم و چاپ کن.', ['car = {}', 'car["speed"] = 100', 'print(car["speed"])'], 'اول دیکشنری، بعد کلید.'),
+  { id: 'py-dict', title: 'Dictionaries', icon: 'database', intro: 'A dictionary stores data as keys and values.', questions: [
+    choice('What is the output?', 'u = {"name": "Sara", "age": 20}\nprint(u["name"])', ['Sara', 'name', '20'], 0, 'The name key holds Sara.'),
+    fill('Print the age.', 'u = {"age": 20}\nprint(u[___])', ['"age"', 'age', '20'], 0, 'A text key must be inside quotes.'),
+    choice('What is the output?', 'u = {"age": 10}\nu["age"] = 11\nprint(u["age"])', ['11', '10', '21'], 0, 'The value of the key is replaced.'),
+    choice('Which one is a dictionary?', '', ['{"x": 1}', '[1, 2]', '(1, 2)'], 0, 'A dictionary has keys and values.'),
+    order('Create a car, set its speed and print it.', ['car = {}', 'car["speed"] = 100', 'print(car["speed"])'], 'First the dictionary, then the key.'),
   ]},
-  { id: 'py-str', title: 'کار با متن', icon: 'search', intro: 'متن‌ها ابزارهای آماده دارند. با f قبل از کوتیشن می‌شود متغیر را داخل { } گذاشت.', questions: [
-    fill('متن را با حروف بزرگ چاپ کن.', 'print("py".___())', ['upper', 'toUpperCase', 'up'], 0, 'upper همه‌ی حروف را بزرگ می‌کند.'),
-    choice('خروجی چیست؟', 'print("Codely"[0])', ['C', 'o', 'Codely'], 0, 'متن هم از اندیس 0 شروع می‌شود.'),
-    choice('خروجی چیست؟', 'name = "Ali"\nprint(f"Hi {name}")', ['Hi Ali', 'Hi {name}', 'Hi name'], 0, 'به این f-string می‌گویند.'),
-    choice('خروجی چیست؟', 'print(len("a,b,c".split(",")))', ['3', '5', '2'], 0, 'split متن را تکه‌تکه می‌کند.'),
-    choice('خروجی چیست؟', 'print("ode" in "Codely")', ['True', 'False', 'ode'], 0, 'in وجود یک تکه متن را بررسی می‌کند.'),
+  { id: 'py-str', title: 'Working with text', icon: 'search', intro: 'Strings have built-in tools. With f before the quotes you can put a variable inside { }.', questions: [
+    fill('Print the text in capital letters.', 'print("py".___())', ['upper', 'toUpperCase', 'up'], 0, 'upper makes every letter a capital.'),
+    choice('What is the output?', 'print("Codely"[0])', ['C', 'o', 'Codely'], 0, 'Strings also start at index 0.'),
+    choice('What is the output?', 'name = "Ali"\nprint(f"Hi {name}")', ['Hi Ali', 'Hi {name}', 'Hi name'], 0, 'This is called an f-string.'),
+    choice('What is the output?', 'print(len("a,b,c".split(",")))', ['3', '5', '2'], 0, 'split cuts a string into pieces.'),
+    choice('What is the output?', 'print("ode" in "Codely")', ['True', 'False', 'ode'], 0, 'in checks whether a piece of text is there.'),
   ]},
-  { id: 'py-flow', title: 'کنترل حلقه', icon: 'flag', intro: 'break از حلقه خارج می‌شود و continue به دور بعد می‌رود.', questions: [
-    fill('وقتی i برابر 2 شد از حلقه خارج شو.', 'for i in range(10):\n    if i == 2:\n        ___\n    print(i)', ['break', 'stop', 'exit'], 0, 'break حلقه را قطع می‌کند.'),
-    choice('خروجی چیست؟', 'for i in range(5):\n    if i == 3:\n        break\n    print(i)', ['0 1 2', '0 1 2 3', '3 4'], 0, 'وقتی i به 3 برسد حلقه تمام می‌شود.'),
-    choice('خروجی چیست؟', 'for i in range(4):\n    if i == 1:\n        continue\n    print(i)', ['0 2 3', '0 1 2 3', '1'], 0, 'دورِ i برابر 1 رد می‌شود.'),
-    choice('continue چه می‌کند؟', '', ['به دور بعدی حلقه می‌رود', 'از حلقه خارج می‌شود', 'برنامه را می‌بندد'], 0, 'بقیه‌ی همان دور اجرا نمی‌شود.'),
-    order('طوری بچین که فقط 3 چاپ شود.', ['n = 0', 'while n < 3:', '    n = n + 1', 'print(n)'], 'print بیرون حلقه است، پس یک بار اجرا می‌شود.'),
+  { id: 'py-flow', title: 'Loop control', icon: 'flag', intro: 'break leaves the loop and continue jumps to the next round.', questions: [
+    fill('Leave the loop when i equals 2.', 'for i in range(10):\n    if i == 2:\n        ___\n    print(i)', ['break', 'stop', 'exit'], 0, 'break stops the loop.'),
+    choice('What is the output?', 'for i in range(5):\n    if i == 3:\n        break\n    print(i)', ['0 1 2', '0 1 2 3', '3 4'], 0, 'The loop ends when i reaches 3.'),
+    choice('What is the output?', 'for i in range(4):\n    if i == 1:\n        continue\n    print(i)', ['0 2 3', '0 1 2 3', '1'], 0, 'The round where i is 1 is skipped.'),
+    choice('What does continue do?', '', ['Jumps to the next round of the loop', 'Leaves the loop', 'Closes the program'], 0, 'The rest of that round does not run.'),
+    order('Arrange the lines so that only 3 is printed.', ['n = 0', 'while n < 3:', '    n = n + 1', 'print(n)'], 'print is outside the loop, so it runs once.'),
   ]},
 ]},
 ]};

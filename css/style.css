@@ -55,7 +55,16 @@ pre{background:#2e2a45;color:#fff;border-radius:14px;padding:14px;text-align:lef
 .outfits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
 .outfits button{display:flex;flex-direction:column;align-items:center;font-weight:700}
 .outfits img{height:120px;max-width:100%;object-fit:contain}
-button.reset{width:100%;border:0;background:none;color:var(--red)}
+button.row{width:100%;border:0;background:none;text-align:start}
+button.reset{color:var(--red)}
+.row .flag{width:58px;height:48px;object-fit:contain}
+.hint{font-size:13px;color:#6f6a88;padding-bottom:6px}
+
+/* انتخاب زبان */
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;padding:14px 0 24px}
+.langs button{padding:8px 6px;background:var(--glass)}
+.langs button.sel{background:#e4e9ff}
+.langs img{display:block;width:100%;aspect-ratio:1.2;object-fit:contain}
 
 /* درس */
 .bar-row{display:flex;gap:12px;align-items:center;padding:14px 0}

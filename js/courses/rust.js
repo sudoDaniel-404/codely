@@ -1,76 +1,76 @@
 COURSES.rust = { name: 'Rust', icon: 'rust', units: [
-{ title: 'مبانی', lessons: [
-  { id: 'rs-print', title: 'اولین کد', icon: 'rocket', intro: 'در Rust با println! چاپ می‌کنیم. علامت ! نشان می‌دهد که ماکرو است.', questions: [
-    choice('این کد چه چیزی چاپ می‌کند؟', 'println!("سلام");', ['سلام', 'println', '"سلام"'], 0, 'کوتیشن‌ها چاپ نمی‌شوند.'),
-    fill('کد را کامل کن.', '___("Codely");', ['println!', 'println', 'print.line'], 0, 'علامت ! را فراموش نکن.'),
-    choice('کدام خط درست است؟', '', ['println!("Hi");', 'println("Hi");', 'Println!("Hi");'], 0, 'بزرگی حروف و ! مهم است.'),
-    choice('خروجی چیست؟', 'println!("{}", 2 + 3);', ['5', '2 + 3', '{}'], 0, '{} با مقدار جایگزین می‌شود.'),
-    order('خط‌ها را طوری بچین که 1 و 2 و 3 چاپ شود.', ['println!("1");', 'println!("2");', 'println!("3");'], 'کد از بالا به پایین اجرا می‌شود.'),
+{ title: 'Basics', lessons: [
+  { id: 'rs-print', title: 'First code', icon: 'rocket', intro: 'In Rust we print with println!, and the ! shows that it is a macro.', questions: [
+    choice('What does this code print?', 'println!("Hello");', ['Hello', 'println', '"Hello"'], 0, 'The quotes are not printed.'),
+    fill('Complete the code.', '___("Codely");', ['println!', 'println', 'print.line'], 0, 'Don\'t forget the !'),
+    choice('Which line is correct?', '', ['println!("Hi");', 'println("Hi");', 'Println!("Hi");'], 0, 'Letter case and ! matter.'),
+    choice('What is the output?', 'println!("{}", 2 + 3);', ['5', '2 + 3', '{}'], 0, '{} is replaced by the value.'),
+    order('Arrange the lines so that 1, 2 and 3 are printed.', ['println!("1");', 'println!("2");', 'println!("3");'], 'Code runs from top to bottom.'),
   ]},
-  { id: 'rs-vars', title: 'متغیرها', icon: 'database', intro: 'متغیر با let ساخته می‌شود و به طور پیش‌فرض تغییر نمی‌کند. برای تغییرپذیر بودن mut می‌خواهد.', questions: [
-    fill('یک متغیر بساز.', '___ age = 12;', ['let', 'var', 'int'], 0, 'در Rust از let استفاده می‌کنیم.'),
-    fill('متغیر را تغییرپذیر کن.', 'let ___ x = 4;\nx = 9;\nprintln!("{}", x);', ['mut', 'var', 'ref'], 0, 'mut مخفف mutable است.'),
-    choice('متغیری که بدون mut ساخته شود چه ویژگی‌ای دارد؟', '', ['مقدارش قابل تغییر نیست', 'قابل چاپ نیست', 'بلافاصله حذف می‌شود'], 0, 'این کار جلوی تغییرهای ناخواسته را می‌گیرد.'),
-    order('متغیر بساز، تغییرش بده و چاپ کن.', ['let mut score = 0;', 'score = 10;', 'println!("{}", score);'], 'متغیر باید قبل از استفاده ساخته شود.'),
-    fill('یک ثابت بساز.', '___ DAYS: u32 = 7;', ['const', 'final', 'fixed'], 0, 'برای const نوشتن نوع اجباری است.'),
+  { id: 'rs-vars', title: 'Variables', icon: 'database', intro: 'A variable is made with let and is immutable by default. To change it you need mut.', questions: [
+    fill('Create a variable.', '___ age = 12;', ['let', 'var', 'int'], 0, 'In Rust we use let.'),
+    fill('Make the variable mutable.', 'let ___ x = 4;\nx = 9;\nprintln!("{}", x);', ['mut', 'var', 'ref'], 0, 'mut is short for mutable.'),
+    choice('What is true of a variable created without mut?', '', ['Its value cannot change', 'It cannot be printed', 'It is deleted right away'], 0, 'This prevents accidental changes.'),
+    order('Create a variable, change it and print it.', ['let mut score = 0;', 'score = 10;', 'println!("{}", score);'], 'A variable must be created before it is used.'),
+    fill('Create a constant.', '___ DAYS: u32 = 7;', ['const', 'final', 'fixed'], 0, 'A const must have its type written.'),
   ]},
-  { id: 'rs-types', title: 'نوع داده‌ها', icon: 'codewindow', intro: 'i32 عدد صحیح، f64 عدد اعشاری و bool درست یا غلط است.', questions: [
-    choice('نوع مناسب برای 3.14 چیست؟', '', ['f64', 'i32', 'bool'], 0, 'f یعنی float.'),
-    fill('نوع عدد صحیح را بنویس.', 'let n: ___ = 42;', ['i32', 'f64', 'bool'], 0, 'i32 عدد صحیح 32 بیتی است.'),
-    choice('خروجی چیست؟', 'println!("{}", 7 / 2);', ['3', '3.5', '4'], 0, 'تقسیم دو عدد صحیح بخش اعشاری ندارد.'),
-    fill('یک مقدار منطقی بده.', 'let ok: bool = ___;', ['true', '"true"', '1'], 0, 'true بدون کوتیشن است.'),
-    fill('متن را به عدد تبدیل کن.', 'let n: i32 = "7".___().unwrap();\nprintln!("{}", n);', ['parse', 'toInt', 'int'], 0, 'parse متن را به نوع خواسته‌شده تبدیل می‌کند.'),
+  { id: 'rs-types', title: 'Data types', icon: 'codewindow', intro: 'i32 is a whole number, f64 a decimal number and bool is true or false.', questions: [
+    choice('Which type fits 3.14?', '', ['f64', 'i32', 'bool'], 0, 'f stands for float.'),
+    fill('Write the whole-number type.', 'let n: ___ = 42;', ['i32', 'f64', 'bool'], 0, 'i32 is a 32-bit whole number.'),
+    choice('What is the output?', 'println!("{}", 7 / 2);', ['3', '3.5', '4'], 0, 'Dividing two whole numbers has no decimal part.'),
+    fill('Give a boolean value.', 'let ok: bool = ___;', ['true', '"true"', '1'], 0, 'true is written without quotes.'),
+    fill('Convert the text to a number.', 'let n: i32 = "7".___().unwrap();\nprintln!("{}", n);', ['parse', 'toInt', 'int'], 0, 'parse converts text into the requested type.'),
   ]},
-  { id: 'rs-if', title: 'شرط‌ها', icon: 'puzzle', intro: 'در Rust شرط if پرانتز نمی‌خواهد و حتی می‌تواند مقدار برگرداند.', questions: [
-    fill('شرط را بنویس.', '___ age >= 18 {\n    println!("adult");\n}', ['if', 'for', 'when'], 0, 'if یعنی «اگر».'),
-    choice('خروجی چیست؟', 'let n = 3;\nif n > 5 {\n    println!("A");\n} else {\n    println!("B");\n}', ['B', 'A', 'هیچ‌کدام'], 0, '3 بزرگ‌تر از 5 نیست.'),
-    choice('کدام برای مقایسه‌ی برابری است؟', '', ['==', '=', '=>'], 0, '= مقداردهی است و == مقایسه.'),
-    choice('خروجی چیست؟', 'let x = 4;\nlet s = if x > 0 { "+" } else { "-" };\nprintln!("{}", s);', ['+', '-', 'x'], 0, 'نتیجه‌ی if در s ریخته می‌شود.'),
-    choice('خروجی چیست؟', 'println!("{}", 10 % 3 == 1);', ['true', 'false', '1'], 0, '% باقی‌مانده‌ی تقسیم است.'),
+  { id: 'rs-if', title: 'Conditions', icon: 'puzzle', intro: 'In Rust an if condition needs no parentheses, and if can even return a value.', questions: [
+    fill('Write the condition.', '___ age >= 18 {\n    println!("adult");\n}', ['if', 'for', 'when'], 0, 'if runs the code only when the condition holds.'),
+    choice('What is the output?', 'let n = 3;\nif n > 5 {\n    println!("A");\n} else {\n    println!("B");\n}', ['B', 'A', 'Neither'], 0, '3 is not greater than 5.'),
+    choice('Which one compares for equality?', '', ['==', '=', '=>'], 0, '= assigns a value and == compares.'),
+    choice('What is the output?', 'let x = 4;\nlet s = if x > 0 { "+" } else { "-" };\nprintln!("{}", s);', ['+', '-', 'x'], 0, 'The result of the if is stored in s.'),
+    choice('What is the output?', 'println!("{}", 10 % 3 == 1);', ['true', 'false', '1'], 0, '% is the remainder of a division.'),
   ]},
-  { id: 'rs-loops', title: 'حلقه‌ها', icon: 'gear', intro: 'for روی بازه می‌چرخد، while تا وقتی شرط برقرار است و loop تا وقتی break برسد.', questions: [
-    fill('حلقه را بساز.', '___ i in 0..3 {\n    println!("{}", i);\n}', ['for', 'if', 'loop'], 0, 'for روی بازه می‌چرخد.'),
-    choice('چند بار چاپ می‌شود؟', 'for _ in 0..4 {\n    println!("Hi");\n}', ['4', '3', '5'], 0, '0..4 عدد 4 را شامل نمی‌شود.'),
-    choice('خروجی چیست؟', 'for i in 1..=3 {\n    println!("{}", i);\n}', ['1 2 3', '1 2', '0 1 2'], 0, '..= عدد آخر را هم شامل می‌شود.'),
-    fill('حلقه‌ای بساز که با break تمام شود.', '___ {\n    println!("Hi");\n    break;\n}', ['loop', 'for', 'repeat'], 0, 'loop بدون شرط تکرار می‌شود.'),
-    order('جمع 1 تا 3 را حساب و چاپ کن.', ['let mut sum = 0;', 'for i in 1..=3 {', '    sum += i;', '}', 'println!("{}", sum);'], 'sum باید mut باشد و بیرون حلقه ساخته شود.'),
+  { id: 'rs-loops', title: 'Loops', icon: 'gear', intro: 'for loops over a range, while runs as long as the condition holds, and loop runs until break.', questions: [
+    fill('Create the loop.', '___ i in 0..3 {\n    println!("{}", i);\n}', ['for', 'if', 'loop'], 0, 'for loops over a range.'),
+    choice('How many times is it printed?', 'for _ in 0..4 {\n    println!("Hi");\n}', ['4', '3', '5'], 0, '0..4 does not include 4.'),
+    choice('What is the output?', 'for i in 1..=3 {\n    println!("{}", i);\n}', ['1 2 3', '1 2', '0 1 2'], 0, '..= includes the last number too.'),
+    fill('Build a loop that ends with break.', '___ {\n    println!("Hi");\n    break;\n}', ['loop', 'for', 'repeat'], 0, 'loop repeats without a condition.'),
+    order('Add up 1 to 3 and print it.', ['let mut sum = 0;', 'for i in 1..=3 {', '    sum += i;', '}', 'println!("{}", sum);'], 'sum must be mut and created outside the loop.'),
   ]},
 ]},
-{ title: 'گام بعدی', lessons: [
-  { id: 'rs-func', title: 'تابع‌ها', icon: 'controller', intro: 'تابع با fn ساخته می‌شود. اگر آخرین عبارت ; نداشته باشد، همان خروجی تابع است.', questions: [
-    fill('یک تابع بساز.', '___ hello() {\n    println!("Hi");\n}\nhello();', ['fn', 'def', 'function'], 0, 'fn مخفف function است.'),
-    choice('خروجی چیست؟', 'fn twice(n: i32) -> i32 {\n    n * 2\n}\nprintln!("{}", twice(4));', ['8', '4', '6'], 0, 'n * 2 بدون ; برگردانده می‌شود.'),
-    choice('علامت -> در تعریف تابع چه چیزی را مشخص می‌کند؟', '', ['نوع خروجی تابع', 'نوع ورودی تابع', 'ادامه‌ی حلقه'], 0, 'بعد از -> نوع خروجی می‌آید.'),
-    fill('نوع خروجی را مشخص کن.', 'fn add(a: i32, b: i32) ___ i32 {\n    a + b\n}', ['->', '=>', ':'], 0, 'در Rust از -> استفاده می‌شود.'),
-    order('یک تابع جمع بساز.', ['fn add(a: i32, b: i32) -> i32 {', '    let sum = a + b;', '    sum', '}'], 'عبارت بدون ; باید آخر باشد.'),
+{ title: 'Next steps', lessons: [
+  { id: 'rs-func', title: 'Functions', icon: 'controller', intro: 'A function is made with fn. If the last expression has no ; it is the return value.', questions: [
+    fill('Create a function.', '___ hello() {\n    println!("Hi");\n}\nhello();', ['fn', 'def', 'function'], 0, 'fn is short for function.'),
+    choice('What is the output?', 'fn twice(n: i32) -> i32 {\n    n * 2\n}\nprintln!("{}", twice(4));', ['8', '4', '6'], 0, 'n * 2 without ; is returned.'),
+    choice('What does -> show in a function definition?', '', ['The return type', 'The input type', 'The rest of the loop'], 0, 'The return type comes after ->'),
+    fill('Set the return type.', 'fn add(a: i32, b: i32) ___ i32 {\n    a + b\n}', ['->', '=>', ':'], 0, 'Rust uses -> here.'),
+    order('Build an addition function.', ['fn add(a: i32, b: i32) -> i32 {', '    let sum = a + b;', '    sum', '}'], 'The expression without ; must come last.'),
   ]},
-  { id: 'rs-own', title: 'مالکیت', icon: 'shield', intro: 'هر مقدار یک مالک دارد. انتسابِ String مالکیت را منتقل می‌کند و با & می‌شود آن را فقط قرض داد.', questions: [
-    choice('بعد از این کد کدام متغیر قابل استفاده است؟', 'let a = String::from("Hi");\nlet b = a;', ['b', 'a', 'هر دو'], 0, 'مالکیت از a به b منتقل شد.'),
-    fill('یک کپی کامل از متن بساز.', 'let a = String::from("Hi");\nlet b = a.___();\nprintln!("{} {}", a, b);', ['clone', 'copy', 'move'], 0, 'clone داده را دوباره می‌سازد.'),
-    fill('متن را قرض بده.', 'fn size(s: &String) -> usize {\n    s.len()\n}\nlet s = String::from("Hi");\nlet n = size(___s);\nprintln!("{} {}", s, n);', ['&', '*', '!'], 0, 'با & مالکیت منتقل نمی‌شود.'),
-    choice('خروجی چیست؟', 'let a = 5;\nlet b = a;\nprintln!("{}", a);', ['5', 'خطا می‌دهد', '0'], 0, 'عددها کپی می‌شوند، نه منتقل.'),
-    choice('کدام یک قرضِ قابل تغییر است؟', '', ['&mut x', '&x', 'mut x'], 0, '&mut اجازه‌ی تغییر می‌دهد.'),
+  { id: 'rs-own', title: 'Ownership', icon: 'shield', intro: 'Every value has one owner. Assigning a String moves ownership, and & lets you just borrow it.', questions: [
+    choice('Which variable can be used after this code?', 'let a = String::from("Hi");\nlet b = a;', ['b', 'a', 'Both'], 0, 'Ownership moved from a to b.'),
+    fill('Make a full copy of the text.', 'let a = String::from("Hi");\nlet b = a.___();\nprintln!("{} {}", a, b);', ['clone', 'copy', 'move'], 0, 'clone builds the data again.'),
+    fill('Lend the text.', 'fn size(s: &String) -> usize {\n    s.len()\n}\nlet s = String::from("Hi");\nlet n = size(___s);\nprintln!("{} {}", s, n);', ['&', '*', '!'], 0, 'With &, ownership does not move.'),
+    choice('What is the output?', 'let a = 5;\nlet b = a;\nprintln!("{}", a);', ['5', 'It throws an error', '0'], 0, 'Numbers are copied, not moved.'),
+    choice('Which one is a mutable borrow?', '', ['&mut x', '&x', 'mut x'], 0, '&mut gives permission to change.'),
   ]},
-  { id: 'rs-vec', title: 'وکتورها', icon: 'books', intro: 'Vec فهرستی است که اندازه‌اش تغییر می‌کند.', questions: [
-    fill('یک وکتور بساز.', 'let v = ___![1, 2, 3];', ['vec', 'list', 'array'], 0, 'ماکرو vec! وکتور می‌سازد.'),
-    choice('خروجی چیست؟', 'let v = vec![1, 2, 3];\nprintln!("{}", v.len());', ['3', '2', '6'], 0, 'len تعداد اعضا است.'),
-    choice('خروجی چیست؟', 'let v = vec![7, 8];\nprintln!("{}", v[0]);', ['7', '8', '0'], 0, 'اندیس از 0 شروع می‌شود.'),
-    fill('عدد 4 را اضافه کن.', 'let mut v = vec![1];\nv.___(4);\nprintln!("{}", v.len());', ['push', 'add', 'append'], 0, 'push به انتها اضافه می‌کند.'),
-    order('وکتور بساز، پر کن و چاپ کن.', ['let mut v = Vec::new();', 'v.push(5);', 'println!("{}", v[0]);'], 'برای push وکتور باید mut باشد.'),
+  { id: 'rs-vec', title: 'Vectors', icon: 'books', intro: 'A Vec is a list whose size can change.', questions: [
+    fill('Create a vector.', 'let v = ___![1, 2, 3];', ['vec', 'list', 'array'], 0, 'The vec! macro creates a vector.'),
+    choice('What is the output?', 'let v = vec![1, 2, 3];\nprintln!("{}", v.len());', ['3', '2', '6'], 0, 'len is the number of items.'),
+    choice('What is the output?', 'let v = vec![7, 8];\nprintln!("{}", v[0]);', ['7', '8', '0'], 0, 'Indexes start at 0.'),
+    fill('Add the number 4.', 'let mut v = vec![1];\nv.___(4);\nprintln!("{}", v.len());', ['push', 'add', 'append'], 0, 'push adds to the end.'),
+    order('Create a vector, fill it and print.', ['let mut v = Vec::new();', 'v.push(5);', 'println!("{}", v[0]);'], 'The vector must be mut to push into it.'),
   ]},
-  { id: 'rs-struct', title: 'ساختارها', icon: 'cap', intro: 'struct داده‌های مرتبط را کنار هم می‌گذارد و متدهایش داخل impl نوشته می‌شوند.', questions: [
-    fill('یک ساختار تعریف کن.', '___ Dog {\n    age: u32,\n}', ['struct', 'class', 'object'], 0, 'Rust کلاس ندارد و struct دارد.'),
-    choice('خروجی چیست؟', 'struct Point {\n    x: i32,\n}\nlet p = Point { x: 5 };\nprintln!("{}", p.x);', ['5', 'x', 'Point'], 0, 'با نقطه به فیلد می‌رسیم.'),
-    fill('برای ساختار متد بنویس.', 'struct Dog;\n___ Dog {\n    fn bark(&self) {\n        println!("Woof");\n    }\n}\nDog.bark();', ['impl', 'class', 'extend'], 0, 'impl مخفف implementation است.'),
-    choice('&self در متد یعنی چه؟', '', ['خودِ همان نمونه، به صورت قرضی', 'یک ساختار دیگر', 'یک متغیر سراسری'], 0, 'متد نمونه را قرض می‌گیرد.'),
-    order('سگ بساز و سن سال بعد را چاپ کن.', ['let d = Dog { age: 3 };', 'let next = d.age + 1;', 'println!("{}", next);'], 'اول ساخت نمونه، بعد محاسبه.'),
+  { id: 'rs-struct', title: 'Structs', icon: 'cap', intro: 'A struct groups related data, and its methods are written inside impl.', questions: [
+    fill('Define a struct.', '___ Dog {\n    age: u32,\n}', ['struct', 'class', 'object'], 0, 'Rust has no classes; it has structs.'),
+    choice('What is the output?', 'struct Point {\n    x: i32,\n}\nlet p = Point { x: 5 };\nprintln!("{}", p.x);', ['5', 'x', 'Point'], 0, 'We reach a field with a dot.'),
+    fill('Write a method for the struct.', 'struct Dog;\n___ Dog {\n    fn bark(&self) {\n        println!("Woof");\n    }\n}\nDog.bark();', ['impl', 'class', 'extend'], 0, 'impl is short for implementation.'),
+    choice('What does &self mean in a method?', '', ['The instance itself, borrowed', 'Another struct', 'A global variable'], 0, 'The method borrows the instance.'),
+    order('Create a dog and print its age next year.', ['let d = Dog { age: 3 };', 'let next = d.age + 1;', 'println!("{}", next);'], 'First create the instance, then calculate.'),
   ]},
-  { id: 'rs-match', title: 'match و Option', icon: 'dice', intro: 'match همه‌ی حالت‌ها را بررسی می‌کند. Option یا Some دارد (مقدار هست) یا None.', questions: [
-    fill('حالت‌ها را بررسی کن.', 'let n = 1;\n___ n {\n    1 => println!("one"),\n    _ => println!("other"),\n}', ['match', 'switch', 'case'], 0, 'در Rust از match استفاده می‌شود.'),
-    choice('خروجی چیست؟', 'let n = 3;\nmatch n {\n    1 => println!("one"),\n    _ => println!("other"),\n}', ['other', 'one', '3'], 0, '3 با حالت _ جور می‌شود.'),
-    choice('علامت _ در match یعنی چه؟', '', ['هر حالت دیگر', 'حالت خالی', 'پایان برنامه'], 0, 'شبیه default است.'),
-    fill('مقدارِ «هیچ» را بده.', 'let x: Option<i32> = ___;', ['None', 'null', 'nil'], 0, 'Rust مقدار null ندارد.'),
-    choice('خروجی چیست؟', 'let x = Some(5);\nmatch x {\n    Some(v) => println!("{}", v),\n    None => println!("none"),\n}', ['5', 'Some', 'none'], 0, 'v مقدارِ داخل Some را می‌گیرد.'),
+  { id: 'rs-match', title: 'match and Option', icon: 'dice', intro: 'match checks every case. An Option is either Some (there is a value) or None.', questions: [
+    fill('Handle the cases.', 'let n = 1;\n___ n {\n    1 => println!("one"),\n    _ => println!("other"),\n}', ['match', 'switch', 'case'], 0, 'Rust uses match.'),
+    choice('What is the output?', 'let n = 3;\nmatch n {\n    1 => println!("one"),\n    _ => println!("other"),\n}', ['other', 'one', '3'], 0, '3 matches the _ case.'),
+    choice('What does _ mean in match?', '', ['Any other case', 'An empty case', 'End of the program'], 0, 'It is like default.'),
+    fill('Give the "nothing" value.', 'let x: Option<i32> = ___;', ['None', 'null', 'nil'], 0, 'Rust has no null.'),
+    choice('What is the output?', 'let x = Some(5);\nmatch x {\n    Some(v) => println!("{}", v),\n    None => println!("none"),\n}', ['5', 'Some', 'none'], 0, 'v receives the value inside Some.'),
   ]},
 ]},
 ]};

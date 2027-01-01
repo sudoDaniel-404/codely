@@ -5,7 +5,7 @@ const MAX_HEARTS = 5;
 // ---------- ذخیره‌سازی ----------
 const fresh = () => ({
   xp: 0, streak: 0, lastDay: '', done: [], course: 'js',
-  settings: { sfx: true, music: false, volume: 0.6, outfit: 'black' },
+  settings: { sfx: true, music: false, volume: 0.6, outfit: 'black', lang: 'en' },
 });
 let state = fresh();
 try {
@@ -14,8 +14,22 @@ try {
 } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 
+// ---------- زبان ----------
+const lang = () => LANGS[state.settings.lang] ? state.settings.lang : 'en';
+const isRtl = () => RTL_LANGS.includes(lang());
+// متن رابط کاربری
+const t = (key, vars = {}) => (LANGS[lang()].ui[key] ?? LANGS.en.ui[key] ?? key)
+  .replace(/\{(\w+)\}/g, (_, name) => vars[name]);
+// متن درس: اگر ترجمه نداشت، همان انگلیسی
+const has = (dict, s) => !!dict && Object.hasOwn(dict, s); // تا مثلا toString ترجمه حساب نشود
+const tr = s => has(LESSON_TEXT[lang()], s) ? LESSON_TEXT[lang()][s] : s;
+const num = n => n.toLocaleString(LANGS[lang()].locale);
+const applyLang = () => {
+  document.documentElement.lang = lang();
+  document.documentElement.dir = isRtl() ? 'rtl' : 'ltr';
+};
+
 // ---------- ابزارها ----------
-const fa = n => n.toLocaleString('fa-IR');
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const icon = (name, cls = 'ico') => `<img class="${cls}" src="assets/icons/${name}.png" alt="">`;
 const mascot = (pose, outfit = state.settings.outfit) => `<img src="assets/mascot/${outfit}/${pose}.png" alt="">`;
@@ -28,13 +42,16 @@ const shuffle = a => {
   return r;
 };
 // تکه‌های انگلیسی و کدی وسط جمله‌ی فارسی جدا می‌شوند تا علامت‌هایشان جابه‌جا نشود
-const rich = s => s.split(/([!-~]+(?: +[!-~]+)*)/).map((part, i) => {
-  if (i % 2 === 0) return esc(part);
-  const [, core, tail] = part.match(/^(.*?)([.,:]*)$/);
-  return /[A-Za-z0-9=<>&|+*\/$#%-]/.test(core) ? `<bdi dir="ltr">${esc(core)}</bdi>${tail}` : esc(part);
-}).join('');
-// گزینه‌های کدی چپ‌به‌راست نمایش داده می‌شوند
-const text = s => /[\u0600-\u06FF]/.test(s) ? rich(s) : `<bdi class="ltr">${esc(s)}</bdi>`;
+const rich = s => {
+  if (!/[\u0600-\u06FF]/.test(s)) return `<bdi dir="ltr">${esc(s)}</bdi>`; // جمله‌ی چپ‌به‌راست
+  return s.split(/([!-~]+(?: +[!-~]+)*)/).map((part, i) => {
+    if (i % 2 === 0) return esc(part);
+    const [, core, tail] = part.match(/^(.*?)([.,:]*)$/);
+    return /[A-Za-z0-9=<>&|+*\/$#%-]/.test(core) ? `<bdi dir="ltr">${esc(core)}</bdi>${tail}` : esc(part);
+  }).join('');
+};
+// گزینه‌ی متنی ترجمه می‌شود؛ گزینه‌ی کدی چپ‌به‌راست و دست‌نخورده می‌ماند
+const text = s => has(LESSON_TEXT.fa, s) ? rich(tr(s)) : `<bdi class="ltr">${esc(s)}</bdi>`;
 const dayKey = (offset = 0) => { const d = new Date(); d.setDate(d.getDate() + offset); return d.toDateString(); };
 const streakNow = () => [dayKey(), dayKey(-1)].includes(state.lastDay) ? state.streak : 0;
 const currentCourse = () => COURSES[state.course] || COURSES.js;
@@ -54,24 +71,25 @@ function home(focusNext) {
     return `<div class="node ${done ? 'done' : open ? 'open' : 'locked'}" style="--x:${x}px">
       <button data-id="${lesson.id}" ${done || open ? '' : 'disabled'}>
         ${icon(lesson.icon)}${done ? '<i>✓</i>' : open ? '' : icon('lock', 'badge')}</button>
-      <span>${rich(lesson.title)}</span></div>`;
+      <span>${rich(tr(lesson.title))}</span></div>`;
   };
   const unit = (u, n) => {
     const count = u.lessons.filter(isDone).length;
     return `<div class="unit">${icon(count === u.lessons.length ? 'medal' : 'flag')}
-      <div><b>بخش ${fa(n + 1)}: ${u.title}</b><small>${fa(count)} از ${fa(u.lessons.length)} درس</small></div></div>
+      <div><b>${rich(t('unit', { n: num(n + 1), title: t(u.title) }))}</b>
+      <small>${rich(t('progress', { done: num(count), total: num(u.lessons.length) }))}</small></div></div>
       ${u.lessons.map(node).join('')}`;
   };
 
   app.innerHTML = `
     <header class="top"><span class="logo">Codely</span>
-      <span>${icon('fire')} ${fa(streakNow())}</span><span>${icon('star')} ${fa(state.xp)}</span>
-      <button class="plain gear" aria-label="تنظیمات">${icon('gear')}</button></header>
+      <span>${icon('fire')} ${num(streakNow())}</span><span>${icon('star')} ${num(state.xp)}</span>
+      <button class="plain gear" aria-label="${t('settings')}">${icon('gear')}</button></header>
     <div class="tabs">${Object.entries(COURSES).map(([id, c]) => `
       <button data-course="${id}" class="${c === course ? 'sel' : ''}">
         ${icon(c.icon)}<bdi>${c.name}</bdi>${lessonsOf(c).every(isDone) ? icon('crown', 'crown') : ''}</button>`).join('')}</div>
     <section class="hero">${mascot(next ? 'stand' : 'cheer')}
-      <b>${rich(next ? `سلام! بیا ${course.name} یاد بگیریم.` : `آفرین! دوره‌ی ${course.name} را تمام کردی.`)}</b></section>
+      <b>${rich(t(next ? 'hello' : 'courseDone', { course: course.name }))}</b></section>
     <nav class="path">${course.units.map(unit).join('')}</nav>`;
 
   app.querySelector('.gear').onclick = () => { Sound.play('tap'); settings(); };
@@ -88,25 +106,35 @@ function home(focusNext) {
 }
 
 // ---------- تنظیمات ----------
+const header = title => `<header class="top">
+  <button class="plain back" aria-label="${t('back')}">${isRtl() ? '→' : '←'}</button><b>${title}</b><span></span></header>`;
+const flag = code => `<img class="flag" src="assets/flags/${code}.png" alt="${LANGS[code].name}">`;
+
 function settings() {
   const s = state.settings;
-  const toggle = (key, img, label) =>
-    `<label class="row">${icon(img)}<span>${label}</span><input type="checkbox" class="switch" data-key="${key}" ${s[key] ? 'checked' : ''}></label>`;
+  const toggle = (key, img) =>
+    `<label class="row">${icon(img)}<span>${t(key)}</span><input type="checkbox" class="switch" data-key="${key}" ${s[key] ? 'checked' : ''}></label>`;
+  const untranslated = lang() !== 'en' && !LESSON_TEXT[lang()];
   app.innerHTML = `
-    <header class="top"><button class="plain back" aria-label="بازگشت">→</button><b>تنظیمات</b><span></span></header>
+    ${header(t('settings'))}
     <section class="card">
-      ${toggle('sfx', 'bell', 'جلوه‌های صوتی')}
-      ${toggle('music', 'joystick', 'موسیقی پس‌زمینه')}
-      <label class="row"><em>🔊</em><span>بلندی صدا</span><input type="range" min="0" max="100" value="${s.volume * 100}"></label>
+      <button class="row language">${flag(lang())}<span>${t('language')}</span><b>${LANGS[lang()].name}</b></button>
+      ${untranslated ? `<p class="hint">${t('englishOnly')}</p>` : ''}
     </section>
-    <section class="card"><b>لباس مسکات</b>
-      <div class="outfits">${[['black', 'مشکی'], ['yellow', 'زرد']].map(([id, label]) =>
-        `<button data-outfit="${id}" class="${s.outfit === id ? 'sel' : ''}">${mascot('stand', id)}<span>${label}</span></button>`).join('')}</div>
+    <section class="card">
+      ${toggle('sfx', 'bell')}
+      ${toggle('music', 'joystick')}
+      <label class="row"><em>🔊</em><span>${t('volume')}</span><input type="range" min="0" max="100" value="${s.volume * 100}"></label>
     </section>
-    <section class="card"><button class="row reset">${icon('trash')}<span>پاک کردن پیشرفت</span></button></section>`;
+    <section class="card"><b>${t('outfit')}</b>
+      <div class="outfits">${['black', 'yellow'].map(id =>
+        `<button data-outfit="${id}" class="${s.outfit === id ? 'sel' : ''}">${mascot('stand', id)}<span>${t(id)}</span></button>`).join('')}</div>
+    </section>
+    <section class="card"><button class="row reset">${icon('trash')}<span>${t('reset')}</span></button></section>`;
 
   const apply = () => { save(); Sound.apply(s); };
   app.querySelector('.back').onclick = () => { Sound.play('tap'); home(); };
+  app.querySelector('.language').onclick = () => { Sound.play('tap'); languages(); };
   app.querySelectorAll('.switch').forEach(el => el.onchange = () => {
     s[el.dataset.key] = el.checked; apply(); Sound.play('tap');
   });
@@ -117,9 +145,21 @@ function settings() {
     s.outfit = b.dataset.outfit; apply(); Sound.play('tap'); settings();
   });
   app.querySelector('.reset').onclick = () => {
-    if (!confirm('امتیاز و پیشرفت همه‌ی دوره‌ها پاک شود؟')) return;
+    if (!confirm(t('resetConfirm'))) return;
     state = { ...fresh(), settings: s }; save(); home();
   };
+  scrollTo(0, 0);
+}
+
+// ---------- انتخاب زبان ----------
+function languages() {
+  app.innerHTML = `${header(t('language'))}
+    <div class="langs">${Object.keys(LANGS).map(code =>
+      `<button data-lang="${code}" class="${code === lang() ? 'sel' : ''}" aria-pressed="${code === lang()}">${flag(code)}</button>`).join('')}</div>`;
+  app.querySelector('.back').onclick = () => { Sound.play('tap'); settings(); };
+  app.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+    state.settings.lang = b.dataset.lang; save(); applyLang(); Sound.play('tap'); settings();
+  });
   scrollTo(0, 0);
 }
 
@@ -130,7 +170,8 @@ function screen(pose, html, label, onClick) {
   scrollTo(0, 0);
 }
 
-const intro = lesson => screen('book', `<h2>${rich(lesson.title)}</h2><p class="note">${rich(lesson.intro)}</p>`, 'شروع', () => play(lesson));
+const intro = lesson => screen('book', `<h2 dir="auto">${rich(tr(lesson.title))}</h2><p class="note" dir="auto">${rich(tr(lesson.intro))}</p>`,
+  t('start'), () => play(lesson));
 
 // ---------- اجرای درس ----------
 function play(lesson) {
@@ -148,13 +189,13 @@ function play(lesson) {
     if (q.type === 'order' && options.every((v, i) => v === i)) options.reverse();
 
     app.innerHTML = `
-      <div class="bar-row"><button class="plain quit" aria-label="خروج">✕</button>
-        <div class="bar"><i style="width:${solved / total * 100}%"></i></div><b>${icon('heart')} ${fa(hearts)}</b></div>
+      <div class="bar-row"><button class="plain quit" aria-label="${t('quit')}">✕</button>
+        <div class="bar"><i style="width:${solved / total * 100}%"></i></div><b>${icon('heart')} ${num(hearts)}</b></div>
       <div class="body">
-        <div class="ask">${mascot(q.type === 'order' ? 'book' : 'think')}<div class="bubble">${rich(q.q)}</div></div>
+        <div class="ask">${mascot(q.type === 'order' ? 'book' : 'think')}<div class="bubble" dir="auto">${rich(tr(q.q))}</div></div>
         <div class="work"></div>
       </div>
-      <div class="footer"><button class="primary" disabled>بررسی</button></div>`;
+      <div class="footer"><button class="primary" disabled>${t('check')}</button></div>`;
     scrollTo(0, 0);
     const work = app.querySelector('.work'), check = app.querySelector('.primary');
     app.querySelector('.quit').onclick = () => home();
@@ -198,15 +239,15 @@ function play(lesson) {
   function feedback(ok, q) {
     app.querySelectorAll('.work button').forEach(b => b.disabled = true);
     app.querySelector('.bar i').style.width = `${solved / total * 100}%`;
-    app.querySelector('.bar-row b').innerHTML = `${icon('heart')} ${fa(hearts)}`;
+    app.querySelector('.bar-row b').innerHTML = `${icon('heart')} ${num(hearts)}`;
     const footer = app.querySelector('.footer');
     footer.className = `footer ${ok ? 'good' : 'bad'}`;
-    footer.innerHTML = `<div class="fb">${mascot(ok ? 'laptop' : 'think')}<div><b>${ok ? 'عالی بود!' : 'دقیق نبود'}</b><br>${rich(q.tip)}</div></div>
-      <button class="primary">ادامه</button>`;
+    footer.innerHTML = `<div class="fb">${mascot(ok ? 'laptop' : 'think')}<div><b>${t(ok ? 'correct' : 'wrong')}</b><div dir="auto">${rich(tr(q.tip))}</div></div></div>
+      <button class="primary">${t('next')}</button>`;
     footer.querySelector('button').onclick = () => {
       if (hearts === 0) {
         Sound.play('over');
-        return screen('think', '<h2>قلب‌هایت تمام شد!</h2><p class="note">اشکالی ندارد، دوباره امتحان کن.</p>', 'بازگشت', () => home(true));
+        return screen('think', `<h2>${t('noHearts')}</h2><p class="note">${t('tryAgain')}</p>`, t('back'), () => home(true));
       }
       queue.length ? ask() : finish();
     };
@@ -222,17 +263,19 @@ function play(lesson) {
 
     const course = currentCourse();
     const unit = course.units.find(u => u.lessons.includes(lesson));
-    let [prize, title] = ['trophy', 'درس تمام شد!'];
-    if (first && unit.lessons.every(isDone)) [prize, title] = ['medal', 'یک بخش را کامل کردی!'];
-    if (first && lessonsOf(course).every(isDone)) [prize, title] = ['crown', `دوره‌ی ${course.name} را تمام کردی!`];
+    let [prize, title] = ['trophy', 'lessonDone'];
+    if (first && unit.lessons.every(isDone)) [prize, title] = ['medal', 'unitDone'];
+    if (first && lessonsOf(course).every(isDone)) [prize, title] = ['crown', 'allDone'];
 
     Sound.play('finish');
-    screen('cheer', `${icon(prize, 'big')}<h2>${rich(title)}</h2>
-      <div class="stats"><div>${icon('star')} ${fa(xp)}+</div><div>${icon('fire')} ${fa(state.streak)}</div></div>`, 'ادامه', () => home(true));
+    screen('cheer', `${icon(prize, 'big')}<h2>${rich(t(title, { course: course.name }))}</h2>
+      <div class="stats"><div>${icon('star')} <bdi dir="ltr">+${num(xp)}</bdi></div><div>${icon('fire')} ${num(state.streak)}</div></div>`,
+      t('next'), () => home(true));
   }
 }
 
 // ---------- شروع ----------
+applyLang();
 document.addEventListener('click', () => Sound.apply(state.settings), true);
 document.addEventListener('visibilitychange', () => Sound.refresh());
 home();
